@@ -1,0 +1,1933 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Empowered Fitness</title>
+<link rel="manifest" href="manifest.json" id="mfLink">
+<meta name="theme-color" content="#9c2a52">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Empowered">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one working column (max 820px); sticky header with pretend-date + tabs; cards and check-off rows below */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --sunken:#f6f7f9; --ink:#17202a; --muted:#5d6773; --line:#d9dde3;
+  --accent:#9c2a52; --accent-ink:#ffffff; --accent-soft:#f6e3ea; --venmo:#008cff;
+  --paid:#23744a; --paid-bg:#dff1e6; --late:#b3261e; --late-bg:#fbe3e0; --due:#8a5a00; --due-bg:#fff0c4; --off:#6f7781; --off-bg:#e9ebee;
+  --float:#8a4b12; --float-bg:#fbe9d8; --bubble:#e9e9eb; --bubble-ink:#111;
+  --unpaid:#c0392b; --unpaid-ink:#ffffff;
+  --tv-bg:#0e1216; --tv-row:#161b21; --tv-ink:#f4f6f8; --tv-muted:#9aa5b1; --tv-line:#2a323c; --tv-accent:#ef7aa2; --tv-ok:#7fd3a2; --tv-no:#ff9b90; --tv-red:#c0392b;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161b; --surface:#1b2027; --sunken:#161a20; --ink:#e8ebef; --muted:#9aa4af; --line:#2e353e;
+  --accent:#e0638e; --accent-ink:#1a0d13; --accent-soft:#3a1f2a; --venmo:#3aa6ff;
+  --paid:#7fd3a2; --paid-bg:#173426; --late:#ff9b90; --late-bg:#3d1c1a; --due:#f3c85b; --due-bg:#3a2f12; --off:#8d959e; --off-bg:#252b32;
+  --float:#f2b27a; --float-bg:#3a2816; --bubble:#2c2f35; --bubble-ink:#eef0f2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161b; --surface:#1b2027; --sunken:#161a20; --ink:#e8ebef; --muted:#9aa4af; --line:#2e353e;
+  --accent:#e0638e; --accent-ink:#1a0d13; --accent-soft:#3a1f2a; --venmo:#3aa6ff;
+  --paid:#7fd3a2; --paid-bg:#173426; --late:#ff9b90; --late-bg:#3d1c1a; --due:#f3c85b; --due-bg:#3a2f12; --off:#8d959e; --off-bg:#252b32;
+  --float:#f2b27a; --float-bg:#3a2816; --bubble:#2c2f35; --bubble-ink:#eef0f2; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+.wrap{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:0 72px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:30px;line-height:1.05} h2{font-size:22px} h3{font-size:18px}
+.muted{color:var(--muted)} .small{font-size:14px}
+
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.topin{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:10px 0;display:grid;gap:8px}
+.brandrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.trainerrow{display:flex;align-items:center;gap:8px}
+@media (max-width:520px){.tsel span{display:none} .tsel{padding-left:4px} .tacts .btn-ghost{padding:9px 10px;font-size:14px}}
+@media (max-width:600px){.topin .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible} .topin .tab{font-size:14px;padding:8px 2px 9px;text-align:center}}
+.tsel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 0 0 12px;margin:0;text-transform:none;letter-spacing:0}
+.tsel span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tsel select{border:0;background:transparent;font-weight:700;font-size:16px;padding:10px 8px;min-width:0;flex:1;cursor:pointer}
+.tacts{display:flex;gap:6px} .tacts .btn-ghost{padding:9px 12px;background:var(--surface)}
+.rembar{justify-content:space-between;padding-top:16px}
+#remBar .note{margin-top:10px}
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.preview-tag{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.datebox{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.datebox .d{font-weight:700;padding-inline:6px;min-width:96px;text-align:center;white-space:nowrap}
+.datebox .btn-ghost{white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tab{font:600 16px var(--display);letter-spacing:.03em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:10px 9px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;border-radius:0}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+button{font:600 15px var(--body);cursor:pointer;border:0;border-radius:10px;padding:10px 14px;color:var(--ink);background:var(--sunken)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;border:1px solid var(--line);padding:8px 12px;font-size:14px}
+.btn-icon{background:transparent;padding:6px 10px;font-size:20px;line-height:1}
+.btn-danger{color:var(--late)}
+input,select{width:100%;font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-block:12px 4px;text-transform:uppercase;letter-spacing:.06em}
+
+section{padding-top:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.note{background:var(--sunken);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.stack{display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (max-width:520px){.stat{padding:8px 8px} .stat .n{font-size:21px} .stat .l{font-size:12px}}
+.stat{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:10px 12px;min-width:0} .stat:first-child{border-left:0}
+.stat .n{font:700 26px/1 var(--display)} .stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+.stat.good .n{color:var(--paid)} .stat.bad .n{color:var(--late)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 14px var(--body);padding:6px 12px;border-radius:999px;border:2px solid transparent;cursor:pointer;background:var(--surface)}
+.chip[aria-pressed="true"]{border-color:var(--ink)}
+.coachseg{margin-top:8px;display:flex;flex-wrap:wrap;max-width:100%} .coachseg button{font-size:15px;padding:7px 12px}
+.seg.coachseg .addtr{background:transparent;border:1px dashed var(--accent);color:var(--accent);box-shadow:none}
+.chip.addcls{background:transparent;border:1px dashed var(--accent);color:var(--accent)}
+.addclsbtn{border-style:dashed;color:var(--accent);white-space:nowrap}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px}
+.tbname{font:700 22px var(--display);letter-spacing:.01em}
+.tbacts{display:flex;gap:6px} .tbacts .btn-ghost{padding:6px 12px;font-size:14px}
+.clist{display:grid;gap:6px;margin-top:12px}
+.citem{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--sunken);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.citem input{min-width:0;flex:1 1 140px}
+.citem.cdel{border-color:var(--late)}
+.citem .btn-ghost{padding:6px 10px}
+.fgrp{margin-top:8px} .fgrpname{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.seg.coachseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.seg{display:inline-flex;background:var(--sunken);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{background:transparent;padding:6px 11px;font-size:14px;border-radius:8px}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.badge{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-Paid{background:var(--paid-bg);color:var(--paid)} .s-Late{background:var(--late-bg);color:var(--late)}
+.s-Due{background:var(--due-bg);color:var(--due)} .s-Off{background:var(--off-bg);color:var(--off)} .s-Float{background:var(--float-bg);color:var(--float)}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--sunken);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+
+.grouphead{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-bottom:2px;border-bottom:2px solid var(--line)}
+.grouphead h3{font-size:19px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.ctop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-weight:700;font-size:17px}
+.meta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.prline{font-size:14px;display:flex;gap:6px;flex-wrap:wrap}
+.prline span{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:1px 7px;font-weight:600}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+
+.checkrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.here{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:22px;font-weight:700;color:transparent;padding:0}
+.here[aria-pressed="true"]{background:var(--paid);border-color:var(--paid);color:var(--surface)}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:10px}
+.stepper button{background:transparent;padding:6px 10px;font-size:18px;line-height:1}
+.stepper .v{min-width:22px;text-align:center;font-weight:700}
+.steplbl{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+.ctable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;color:var(--ink)}
+.ctable col.cname{width:30%}
+.ctable th{font:700 12px var(--body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;padding:8px 2px;text-align:center;background:var(--sunken);border-bottom:1px solid var(--line)}
+.ctable th:first-child{text-align:left;padding-left:10px}
+.ctable td{padding:10px 0;text-align:center;border-bottom:1px solid var(--line);line-height:1.15;overflow:hidden}
+.ctable td.nm{text-align:left;padding-left:8px;font-weight:700;font-size:15px;overflow-wrap:anywhere;hyphens:auto}
+.ctable td b{display:block;font-weight:800;font-size:16px;letter-spacing:-.02em}
+.ctable td i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.ctable td.dash{color:var(--muted);opacity:.5}
+.ctable td.nm.unpaid,.crow:hover td.nm.unpaid,.crow.on td.nm.unpaid{background:var(--unpaid);color:var(--unpaid-ink)}
+.np{font-size:.62em;font-weight:500;color:var(--muted);white-space:nowrap}
+.tv .np{color:var(--tv-muted)}
+.unpaid-key{background:var(--unpaid);color:var(--unpaid-ink);padding:0 6px;border-radius:4px;font-weight:700}
+.crow{cursor:pointer} .crow:hover td,.crow.on td{background:var(--sunken)}
+.erow td{padding:0;text-align:left;background:var(--sunken)} .erow .srow{border-top:0}
+.pdot{display:inline-grid;place-items:center;border-radius:50%;font-weight:700}
+.pdot.ok{background:var(--paid-bg);color:var(--paid)} .pdot.no{background:var(--late-bg);color:var(--late)}
+.owe{font-weight:700;color:var(--float)}
+.pdot{width:26px;height:26px;font-size:14px}
+@media (min-width:700px){.ctable col.cname{width:24%} .ctable th{font-size:14px;padding:12px 4px} .ctable td{padding:14px 4px}
+  .ctable td.nm{font-size:21px} .ctable td b{font-size:22px} .ctable td i{font-size:16px} .pdot{width:32px;height:32px;font-size:17px}}
+@media (min-width:1000px){.ctable td b{display:inline} .ctable td i{display:inline;margin-left:3px}}
+@media (min-width:1100px){.ctable td.nm{font-size:24px} .ctable td b{font-size:26px} .ctable td i{font-size:19px} .ctable th{font-size:15px} .shead{font-size:24px;padding:12px 16px} .pdot{width:36px;height:36px;font-size:19px}}
+body[data-tab="sheet"] .wrap{max-width:1280px}
+.ctable th .full{display:none}
+@media (min-width:900px){.ctable th .full{display:inline} .ctable th .abbr{display:none}}
+.tv{position:fixed;inset:0;z-index:30;background:var(--tv-bg);color:var(--tv-ink);display:flex;flex-direction:column;padding-inline:max(16px,2.5vw);padding-block:calc(env(safe-area-inset-top,0px) + 1.5vh) calc(env(safe-area-inset-bottom,0px) + 1.5vh);font-size:var(--fs);overflow:auto}
+.tvbar{display:flex;align-items:center;gap:1vw;margin-bottom:1.2vh}
+.tvbar>button,.tvctl button{background:transparent;color:var(--tv-muted);border:1px solid var(--tv-line);border-radius:10px;font:600 15px var(--body);padding:8px 14px}
+.tvbar>button{font-size:28px;line-height:1;padding:4px 16px}
+.tvtitle{font:700 calc(var(--fs)*1.7)/1.05 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.tvtitle span{display:block;font:600 calc(var(--fs)*.55) var(--body);color:var(--tv-accent);letter-spacing:.12em}
+.tvctl{margin-left:auto;display:flex;gap:8px}
+.tvtable{width:100%;border-collapse:separate;border-spacing:0 .25em;table-layout:fixed;font-size:var(--fs);color:var(--tv-ink)}
+.tvtable th{font:700 calc(var(--fs)*.6) var(--body);color:var(--tv-muted);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:.2em .2em .4em}
+.tvtable th:first-child{text-align:left;width:24%;padding-left:.6em}
+.tvtable td{color:var(--tv-ink);font-size:var(--fs);white-space:nowrap;background:var(--tv-row);text-align:center;padding:.32em .2em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tvtable td:first-child{border-radius:.35em 0 0 .35em} .tvtable td:last-child{border-radius:0 .35em .35em 0}
+.tvtable td.tvn{text-align:left;font-weight:700;padding-left:.6em;white-space:normal;overflow-wrap:anywhere}
+.tvtable td b{font-weight:800}
+.tvtable td i{font-style:normal;color:var(--tv-muted);font-size:.8em}
+.tvtable td.tvd{color:var(--tv-line)}
+.tvok{color:var(--tv-ok);font-weight:800} .tvno{color:var(--tv-no);font-weight:800}
+.tvctl button.tvon{background:var(--tv-accent);border-color:var(--tv-accent);color:var(--tv-bg)}
+.tvwr{display:inline-flex;align-items:baseline;justify-content:center;gap:.1em;max-width:100%}
+.tvwr i{font-size:.6em}
+.tvin{font:inherit;font-size:.9em;color:var(--tv-ink);background:transparent;border:0;border-bottom:2px dashed var(--tv-line);border-radius:0;padding:0 .05em;text-align:center;-moz-appearance:textfield;appearance:textfield;min-width:0}
+.tvin::-webkit-inner-spin-button,.tvin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tvin:focus{outline:none;border-bottom-color:var(--tv-accent);background:rgba(255,255,255,.06)}
+.tvin::placeholder{color:var(--tv-line)}
+.tvlb{width:4.4ch;font-weight:800} .tvreps{width:2.6ch;color:var(--tv-muted);font-size:.7em}
+.tvname{width:100%;text-align:left;font-weight:700}
+.tvtable td.tvunpaid{background:var(--tv-red);color:#fff}
+.tvtable td.tvunpaid .tvin{color:#fff;border-bottom-color:rgba(255,255,255,.5)}
+.tvnwrap{display:flex;align-items:center;gap:.3em}
+.tvtog{flex:0 0 auto;font:700 calc(var(--fs)*.38) var(--body);color:inherit;background:transparent;border:2px solid currentColor;border-radius:999px;padding:.2em .6em;cursor:pointer;opacity:.85;white-space:nowrap}
+.tvkey{background:var(--tv-red);color:#fff;padding:0 .4em;border-radius:.25em;font-weight:700}
+.tvfoot{margin-top:auto;padding-top:1vh;color:var(--tv-muted);font-size:14px}
+.where{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.trow{background:var(--accent-soft)!important;font:700 16px var(--display)!important;text-align:left!important;padding:8px 10px!important;color:var(--ink)}
+.slist{display:grid;gap:14px}
+.sgroup{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shead{background:var(--accent-soft);font:700 17px var(--display);letter-spacing:.02em;padding:8px 12px}
+.shead span{font:600 13px var(--body);color:var(--muted)}
+.srow{padding:8px 10px;border-top:1px solid var(--line);display:grid;gap:6px;min-width:0}
+.stop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lifts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media (max-width:760px){.lifts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:360px){.lifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lcell{background:var(--sunken);border-radius:8px;padding:3px 6px 4px;min-width:0}
+.ll{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsheet{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+.gsheet th,.gsheet td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.gsheet th{font:700 12px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--sunken)}
+.gsheet td:first-child,.gsheet th:first-child{text-align:left;position:sticky;left:0;background:var(--surface);font-weight:600;box-shadow:1px 0 0 var(--line)}
+.gsheet th:first-child{background:var(--sunken)}
+.gsheet tr.clsrow td{background:var(--accent-soft);font:700 16px var(--display);letter-spacing:.02em;text-align:left;color:var(--ink)}
+.gsheet td.empty-cell{color:var(--muted);opacity:.5}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.cell{font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 6px;width:64px;text-align:center}
+.cell:hover{border-color:var(--line)}
+.cell:focus{background:var(--surface);border-color:var(--accent);outline:none;box-shadow:0 0 0 2px var(--accent-soft)}
+.cell.namecell{width:160px;text-align:left;font-weight:600}
+.cell::placeholder{color:var(--muted);opacity:.6}
+.cell.sel{width:auto;font-size:12px;font-weight:700;border-radius:999px;padding:3px 8px;cursor:pointer;-webkit-appearance:none;appearance:none;text-align:center}
+.cell.sel.s-Paid{background:var(--paid-bg);color:var(--paid)} .cell.sel.s-Late,.cell.sel.s-Due{background:var(--late-bg);color:var(--late)} .cell.sel.s-New{background:var(--paid-bg);color:var(--paid)}
+.cell.sess{width:48px}
+.wr{display:flex;align-items:center;gap:1px;min-width:0}
+.cell[type=number]{-moz-appearance:textfield;appearance:textfield}
+.cell[type=number]::-webkit-inner-spin-button,.cell[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cell.lbcell{flex:1 1 auto;width:0;min-width:0;padding-inline:3px;font-weight:700;text-align:left}
+.cell.repcell{flex:0 0 auto;width:38px;padding-inline:2px;color:var(--muted)}
+.wr .x{color:var(--muted);font-size:12px}
+.gsheet td{padding-top:3px;padding-bottom:3px}
+.feed{display:grid;gap:6px}
+.feeditem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.big{font:700 22px var(--display)}
+.up{color:var(--paid);font-size:13px;font-weight:700}
+.board{display:grid;gap:6px}
+.boardrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.rank{font:700 18px var(--display);color:var(--muted);text-align:center}
+.prform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (max-width:520px){.prform{grid-template-columns:minmax(0,1fr)}}
+
+.msglist{display:grid;gap:6px}
+.msg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-weight:500}
+.msg[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.kind{font:700 12px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:44px}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.email{background:#ffffff;color:#222;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.email .hdr{background:#f3f4f6;color:#555;font-size:13px;padding:10px 14px;border-bottom:1px solid #e3e5e8}
+.email .bd{padding:14px 16px;font-size:15px} .email .bd p{margin:0 0 12px}
+.ebtn{display:inline-block;margin:4px 4px 4px 0;padding:11px 18px;border-radius:8px;color:#fff;font-weight:700;font-size:15px}
+.phone{max-width:340px;width:100%;margin:0 auto;background:var(--surface);border:10px solid var(--ink);border-radius:36px;padding:18px 14px 22px;min-height:420px;display:grid;align-content:start;gap:12px}
+.phone .bar{text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+.bubble{background:var(--bubble);color:var(--bubble-ink);border-radius:18px 18px 18px 4px;padding:10px 12px;font-size:15px;max-width:92%;overflow-wrap:anywhere}
+.bubble .lnk{color:var(--venmo);text-decoration:underline;cursor:pointer;background:none;padding:0;font:inherit;border:0;text-align:left}
+.ppage{display:grid;gap:10px}
+.pbtn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-weight:700;font-size:16px;color:#fff}
+.pbtn.venmo{background:var(--venmo);color:#fff} .pbtn.gray{background:var(--off);color:#fff} .pbtn.red{background:var(--late);color:#fff}
+.plink{background:none;color:var(--muted);text-decoration:underline;font-weight:500;font-size:14px}
+.herinfo{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:15px}
+.hlbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.hrow{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.venmo-mock{border:2px solid var(--venmo);border-radius:14px;padding:14px;display:grid;gap:6px}
+.venmo-mock .amt{font:700 34px var(--display);color:var(--venmo)}
+
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:12px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase}
+.cday{aspect-ratio:1/1;max-width:100%;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;padding:0;font-size:15px}
+.cday.blank{background:transparent;border:0}
+.cday.up{background:var(--due-bg);color:var(--due);border-color:transparent}
+.cday.due{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.cday.late{background:var(--late-bg);color:var(--late);border-color:transparent}
+.cday.today{box-shadow:0 0 0 2px var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+@media(min-width:600px){.modal{align-items:center;padding:16px}}
+.sheet{background:var(--surface);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding-inline:16px;padding-block:20px calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.sheet{border-radius:18px}}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{background:var(--surface);border:1px solid var(--line);font-size:14px;padding:8px 10px}
+.pick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.err{color:var(--late);font-size:14px;min-height:20px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.empty{text-align:center;color:var(--muted);padding:28px 0}
+@media (prefers-reduced-motion:no-preference){.toast{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}}}
+
+/* ladies' app */
+textarea{width:100%;font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:10px;resize:vertical}
+.aitem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--sunken);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.aitem .grow{min-width:0;flex:1 1 160px}
+.notif{background:var(--sunken);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.notif .nhead{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.notif .nt{font-weight:700;font-size:15px} .notif .nb{font-size:14px}
+.nbtn{margin-top:6px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;font-size:14px;justify-self:start}
+.acls{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.acls .grow{min-width:0;flex:1}
+.sbtn{font-size:13px;padding:7px 10px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.sbtn.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.newsitem{border-left:3px solid var(--accent);padding:2px 10px;font-size:15px}
+.ppage .hlbl{margin-top:8px}
+.tvnews{margin-top:1.2vh;background:var(--accent);color:#fff;border-radius:10px;padding:.5em .8em;font-size:max(16px,calc(var(--fs) * .8))}
+.tvnews b{text-transform:uppercase;letter-spacing:.06em;margin-right:.5em}
+.tvopen{color:var(--tv-muted);font-style:italic}
+.datebox{display:none!important}
+/* real app */
+@media (max-width:520px){.stats .stat .n{font-size:18px}}
+body.gated .topbar, body.gated main.wrap, body.ladymode .topbar, body.ladymode main.wrap{display:none}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gatebox{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gatebox h1{margin:0;font:700 28px var(--display)}
+#whoTag{text-transform:none;letter-spacing:0;font-size:13px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:600 13px var(--body);text-decoration:underline}
+.savetag{color:var(--paid)} .savetag.off{color:var(--late)}
+.lbtn{display:block;text-align:center;text-decoration:none;color:var(--ink);border-radius:10px}
+.lady{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+.lady .lbar{text-align:center;font-size:13px;color:var(--muted);font-weight:600;padding:6px 0 12px}
+.lady .ppage{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 16px}
+.lady a.pbtn{text-decoration:none}
+.hrow{display:flex;justify-content:space-between;gap:8px}
+body.role-tv .tvctl [data-act="tvoff"]{display:none}
+
+tr.tvout td{opacity:.55}
+@media (max-width:700px){.appadmin{order:2}}
+</style>
+
+<header class="topbar">
+  <div class="topin">
+    <div class="brandrow">
+      <h1 id="gymTitle">Empowered Fitness</h1>
+      <span class="preview-tag" id="whoTag"></span>
+    </div>
+    <div class="trainerrow">
+      <label class="tsel"><span>Trainer</span><select id="coachSel" aria-label="Trainer"></select></label>
+      <div class="tacts" id="trainerActs"></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="members" aria-selected="true">Members</button>
+      <button class="tab" role="tab" data-tab="sheet" aria-selected="false">Spreadsheet</button>
+      <button class="tab" role="tab" data-tab="floaters" aria-selected="false">Floaters</button>
+      <button class="tab" role="tab" data-tab="prs" aria-selected="false">PRs</button>
+      <button class="tab" role="tab" data-tab="app" aria-selected="false">Ladies' app</button>
+      <button class="tab" role="tab" data-tab="rem" aria-selected="false">Reminders</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="remBar" hidden>
+    <div class="row rembar">
+      <div class="seg" role="group" aria-label="Reminders" id="remSeg"></div>
+      <div class="datebox" role="group" aria-label="Pretend date">
+        <button class="btn-icon" id="prevDay" aria-label="Previous day">‹</button>
+        <div class="d" id="dateLabel"></div>
+        <button class="btn-icon" id="nextDay" aria-label="Next day">›</button>
+        <button class="btn-ghost" id="jumpNext">Next reminder day</button>
+      </div>
+    </div>
+    <div class="note" id="remNote"></div>
+  </div>
+  <section id="tab-members"></section>
+  <section id="tab-sheet" hidden></section>
+  <section id="tab-floaters" hidden></section>
+  <section id="tab-classes" hidden></section>
+  <section id="tab-prs" hidden></section>
+  <section id="tab-app" hidden></section>
+  <section id="tab-messages" hidden></section>
+  <section id="tab-her" hidden></section>
+  <section id="tab-schedule" hidden></section>
+</main>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="tvRoot"></div>
+<div id="gateRoot"></div>
+<div id="ladyRoot"></div>
+
+<script>
+(function(){
+"use strict";
+var CLASSES=["Tues 10:15","Tues 11:45","Wed 9:15","Wed 10:45","Thur 10:15","Thur 11:45"];
+var LIFTS=["Dead lift","Squat","Hip Thrust","Bench Press","Shoulder Press","Leg Press"];
+var SHORT={"Dead lift":"DL","Squat":"Squat","Hip Thrust":"Hip Thrust","Bench Press":"Bench","Shoulder Press":"Shoulder","Leg Press":"Leg Press"};
+
+var roster=[
+ ["Amber",["Tues 10:15"]],["Emma",["Tues 10:15"]],["Lorraine",["Tues 10:15"]],["Marsha",["Tues 10:15"]],["Kath S",["Tues 10:15"]],["Kathryn Stoltzfus",["Tues 10:15"]],
+ ["Barbie Esh",["Tues 11:45"]],["Melissa",["Tues 11:45","Thur 11:45"]],["Kate Stoltzfus",["Tues 11:45"]],["Dorothy",["Tues 11:45"]],["Sarah",["Tues 11:45"]],["Angel",["Tues 11:45"]],["Anna",["Tues 11:45"]],["Suz Beiler",["Tues 11:45"]],
+ ["Ashley",["Wed 9:15"]],["Anja",["Wed 9:15"]],["Lydia",["Wed 9:15"]],["Lynn",["Wed 9:15"]],["Becca Esh",["Wed 9:15","Thur 11:45"]],["Marie",["Wed 9:15"]],["Lizzie",["Wed 9:15"]],
+ ["Abby",["Thur 10:15"]],["Susan",["Thur 10:15"]],["Annie",["Thur 10:15"]],["Sarah",["Thur 10:15"]],["Darlene",["Thur 10:15"]],["Hilda",["Thur 10:15"]],["Hannah",["Thur 10:15"]],["Kathryn Rose",["Thur 10:15"]],["Barb Blank",["Thur 10:15"]],
+ ["Suz Lantz",["Thur 11:45"]],["Bernice",["Thur 11:45"]],["Miranda",["Thur 11:45"]],["Sarah",["Thur 11:45"]],["Kristina",["Thur 11:45"]]
+];
+var floaters=["Sarah","Rhoda","Barb"];
+// Martha's October payments, from the Venmo/Check/Cash boxes on her tab of the gym's Google Sheet
+var paidOct={"Amber":"Venmo","Emma":"Venmo","Lorraine":"Venmo","Marsha":"Venmo","Kath S":"Venmo","Kathryn Stoltzfus":"Venmo","Melissa":"Cash","Dorothy":"Cash","Sarah":"Venmo","Anna":"Venmo","Suz Beiler":"Venmo","Lynn":"Venmo","Becca Esh":"Venmo","Susan":"Venmo","Annie":"Venmo","Darlene":"Venmo","Hannah":"Venmo","Kathryn Rose":"Cash","Barb Blank":"Check","Suz Lantz":"Venmo","Bernice":"Venmo","Miranda":"Venmo","Kristina":"Cash"};
+var paidSep={};
+
+var S={
+  gym:"Empowered Fitness", venmo:"Mrsmarta0", amount:60, floaterRate:17, pickupRate:15, texting:true,
+  today:new Date(2026,9,9,12), tab:"members", filter:"All", view:"class", q:"",
+  members:[], outbox:[], alerts:[], sentDays:{}, selMsg:null,
+  her:{id:null, month:null, screen:"page"},
+  cls:"Tues 10:15", week:2, att:{}, pickups:{}, visits:[], prs:[], prLift:"Dead lift", prWho:null, open:{}
+};
+var nid=1;
+function mk(name, classes, type){
+  var id="m"+(nid++);
+  var paid=paidOct[name]?"2026-10":(paidSep[name]?"2026-09":"");
+  var slug=name.toLowerCase().replace(/[^a-z]/g,"");
+  S.members.push({id:id, name:name, phone:"717-555-"+String(100+nid).padStart(4,"0"), email:slug+"@example.com", classes:classes, type:type, paid:paid, how:paidOct[name]||"", active:true, last:null});
+}
+roster.forEach(function(r){mk(r[0], r[1], "Monthly");});
+floaters.forEach(function(n){mk(n, [], "Floater");});
+function fidOf(n){var m=S.members.filter(function(x){return x.name===n&&x.type==="Floater";})[0]; return m&&m.id;}
+function idOf(n){var m=S.members.filter(function(x){return x.name===n;})[0]; return m&&m.id;}
+S.her.id=idOf("Marsha");
+
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function addMonths(d,n){return new Date(d.getFullYear(),d.getMonth()+n,15,12);}
+function mkey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function mlabel(k){return MONTHS[Number(k.split("-")[1])-1];}
+function dlabel(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+function dkey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function att(cls,id,wk,v){var k=mkey(S.today)+"|"+cls+"|"+wk; S.att[k]=S.att[k]||{}; if(v===undefined) return !!S.att[k][id]; S.att[k][id]=v;}
+
+[["Rhoda","",1],["Barb","",1]
+].forEach(function(v){S.visits.push({mid:fidOf(v[0]), cls:v[1], wk:v[2], month:"2026-10"});});
+
+// Two coaches' groups, kept completely separate
+S.coaches={
+  martha:{label:"Martha's groups", classes:CLASSES.slice(), members:S.members},
+  suz:{label:"Suz Lantz's groups", classes:["Mon 10:15","Mon 11:30","Tues 8:45"], members:[]},
+  zook:{label:"Suz Zook's groups", classes:["Mon 8:45","Wed 9:15","Wed 5:30"], members:[]},
+  brit:{label:"Brittany's group", classes:["Mon 6:45","Mon 5:30"], members:[]},
+  lor:{label:"Lorraine's group", classes:["6:45 PM"], members:[]},
+  sarah:{label:"Sarah's group", classes:["Fri 6:15 AM"], members:[]}
+};
+S.coach="martha";
+(function(){
+  var keep=S.members; S.members=S.coaches.suz.members;
+  // names and classes from Suz's October sheet; "how" = the Venmo/Check/Cash box checked on it
+  [["Becky Fisher","Mon 10:15",""],["Rose King","Mon 10:15","Venmo"],["Syl Glick","Mon 10:15","Venmo"],["Liz","Mon 10:15",""],["Ruthanne","Mon 10:15","Venmo"],
+   ["Suzanne Fisher","Mon 10:15","Venmo"],["Lydia Esh","Mon 10:15","Cash"],["Mary Sue","Mon 10:15",""],["Annaruth","Mon 10:15","Venmo"],
+   ["Mim Lapp","Mon 11:30","Venmo"],["Molly","Mon 11:30","Check"],["Linda Ann","Mon 11:30",""],["Barb Blank","Mon 11:30",""],["Anne","Mon 11:30",""],["Hilda","Mon 11:30","Venmo"],
+   ["Lena","Tues 8:45","Venmo"],["Roberta","Tues 8:45","Venmo"],["Allison","Tues 8:45",""],["Becky","Tues 8:45",""],["Leah","Tues 8:45",""],["Anita","Tues 8:45","Venmo"],["Krista","Tues 8:45",""],["Lyt","Tues 8:45","Cash"]
+  ].forEach(function(r){mk(r[0],[r[1]],"Monthly"); var m=S.members[S.members.length-1]; m.paid=r[2]?"2026-10":"2026-09"; m.how=r[2];});
+  // Marian and Frieda are regular Mon 10:15 members (Venmo ticked there)
+  ["Marian","Frieda"].forEach(function(n){mk(n,["Mon 10:15"],"Monthly"); var m=S.members[S.members.length-1]; m.paid="2026-10"; m.how="Venmo";});
+  // PRs written on Suz's sheet
+  [["Liz","Leg Press",245,11],["Lydia Esh","Leg Press",200,9],["Mary Sue","Dead lift",205,3],
+   ["Roberta","Dead lift",115,8],["Roberta","Bench Press",45,15],["Roberta","Shoulder Press",25,13],["Roberta","Leg Press",225,40]
+  ].forEach(function(p){S.prs.push({date:new Date(2026,9,1,12), mid:idOf(p[0]), lift:p[1], lb:p[2], reps:p[3]});});
+  S.members=keep;
+})();
+(function(){
+  var keep=S.members; S.members=S.coaches.zook.members;
+  // names and classes from Suz Zook's October sheet; "how" = the Venmo/Check/Cash box checked on it
+  [["Mary","Mon 8:45","Venmo"],["Jane","Mon 8:45","Cash"],["Ashley","Mon 8:45",""],["Anna","Mon 8:45",""],["Rachelle","Mon 8:45","Venmo"],["Kathy","Mon 8:45",""],["Lillian","Mon 8:45",""],
+   ["Kath","Wed 9:15","Venmo"],["Miriam","Wed 9:15","Check"],["Kate","Wed 9:15",""],["Lillian Z","Wed 9:15","Check"],["Lori","Wed 9:15",""],["Jenika","Wed 9:15","Venmo"],["Jolene","Wed 9:15","Cash"],["Marilyn","Wed 9:15","Venmo"],["Lilly","Wed 9:15",""],
+   ["Hannah","Wed 5:30","Venmo"],["Sharon","Wed 5:30","Venmo"],["Bethany","Wed 5:30",""],["Lill G","Wed 5:30","Venmo"],["Dorothy","Wed 5:30",""],["Mandy","Wed 5:30",""],["Lisa","Wed 5:30",""],["Sadie","Wed 5:30",""],["Maleah","Wed 5:30","Venmo"]
+  ].forEach(function(r){mk(r[0],[r[1]],"Monthly"); var m=S.members[S.members.length-1]; m.paid=r[2]?"2026-10":"2026-09"; m.how=r[2];});
+  [["Maria",0],["Twila",0],["Giana",1],["Analisa",0]].forEach(function(f){mk(f[0],[],"Floater"); var m=S.members[S.members.length-1]; m.paid=""; m.how="";
+    for(var i=0;i<f[1];i++) S.visits.push({mid:m.id,cls:"",wk:1,month:"2026-10"});});
+  S.members=keep;
+})();
+(function(){
+  var keep=S.members; S.members=S.coaches.brit.members;
+  // names and classes from Brittany's October sheet (no payment boxes were ticked on it)
+  [["Kath",["Mon 6:45"]],["Danielle",["Mon 6:45"]],["Liz",["Mon 6:45"]],["Liz Lapp",["Mon 6:45"]],["Hails",["Mon 6:45"]],["Meleah",["Mon 6:45"]],
+   ["Marlene",["Mon 5:30"]],["Becky",["Mon 5:30"]],["Laura",["Mon 5:30"]],["Amy",["Mon 5:30"]],["Susie",["Mon 5:30"]],["Christa",["Mon 5:30"]],
+   ["Mandie",["Mon 5:30"]],["Susan",["Mon 5:30"]],["Verna",["Mon 5:30"]]
+  ].forEach(function(r){mk(r[0],r[1],"Monthly"); var m=S.members[S.members.length-1]; m.paid="2026-09"; m.how="";});
+  ["Janis","Jenna","Rose Beiler","Lisa"].forEach(function(n){mk(n,[],"Floater"); var m=S.members[S.members.length-1]; m.paid=""; m.how="";});
+  // PRs written on her sheet: [name, dead lift, squat, hip thrust, chest press, shoulder press, leg press]
+  var L=["Dead lift","Squat","Hip Thrust","Bench Press","Shoulder Press","Leg Press"];
+  [["Danielle","85x10","","130x10","","",""],
+   ["Liz","185x3","125x10","","85x4","35x3","325x10"],
+   ["Liz Lapp","85x10","","","","25x5","190x10"],
+   ["Meleah","155x3","200x10","215x6","75x6","40x2","255x5"],
+   ["Marlene","155x10","95x10","","75x3","25x10","280x10"],
+   ["Becky","215x7","135x5","150x7","100x4","45x6","385x6"],
+   ["Laura","135x5","80x10","","45x2","25x2","185x4"],
+   ["Amy","185x10","110x10","95x10","95x9","50x5","510x7"],
+   ["Susie","185x8","95x10","","70x4","30x5","325x5"],
+   ["Christa","115x10","","","75x7","30x4","345x6"],
+   ["Mandie","165x4","65x10","","85x2","35x6","400x10"],
+   ["Susan","115x10","75x10","","70x7","25x8","300x10"],
+   ["Verna","175x7","95x10","","95x3","35x8","355x4"],
+   ["Janis","75x10","75x10","","","30x2","175x10"],
+   ["Jenna","205x3","135x5","115x10","95x5","50x5","280x10"],
+   ["Rose Beiler","140x8","","","75x5","35x2","335x7"]
+  ].forEach(function(r){var id=idOf(r[0]); for(var i=1;i<7;i++){ if(!r[i]) continue; var w=r[i].split("x");
+    S.prs.push({date:new Date(2026,9,1,12), mid:id, lift:L[i-1], lb:Number(w[0]), reps:Number(w[1])}); }});
+  S.members=keep;
+})();
+(function(){
+  var keep=S.members; S.members=S.coaches.lor.members;
+  // names from Lorraine's October sheet; "how" = the Venmo/Check/Cash box checked on it
+  [["Ruby",""],["Shae","Venmo"],["Rebecca",""],["Katie",""],["Hailey","Venmo"],["Lynn",""],["Mary",""],["Kirsten",""]]
+    .forEach(function(r){mk(r[0],["6:45 PM"],"Monthly"); var m=S.members[S.members.length-1]; m.paid=r[1]?"2026-10":"2026-09"; m.how=r[1];});
+  [["Ruby","Bench Press",60,5],["Ruby","Shoulder Press",30,7],["Ruby","Leg Press",290,6],
+   ["Shae","Bench Press",65,10],["Shae","Leg Press",190,10],
+   ["Hailey","Bench Press",85,10],["Hailey","Leg Press",345,8],
+   ["Lynn","Bench Press",60,6],["Lynn","Leg Press",240,10],
+   ["Mary","Hip Thrust",50,10],["Mary","Bench Press",60,7],
+   ["Kirsten","Bench Press",50,3],["Kirsten","Leg Press",125,6]
+  ].forEach(function(p){S.prs.push({date:new Date(2026,9,1,12), mid:idOf(p[0]), lift:p[1], lb:p[2], reps:p[3]});});
+  S.members=keep;
+})();
+(function(){
+  var keep=S.members; S.members=S.coaches.sarah.members;
+  // from the "Sarah's Groups" tab of the gym's Google Sheet (both have Venmo ticked)
+  ["Bethany","Marti"].forEach(function(n){mk(n,["Fri 6:15 AM"],"Monthly"); var m=S.members[S.members.length-1]; m.paid="2026-10"; m.how="Venmo";});
+  S.members=keep;
+})();
+// A lady can train with several trainers. Each trainer's list holds the same lady,
+// and she keeps her classes per trainer (cmap). m.classes gives the classes for the
+// trainer being looked at, or all of them on "All ladies".
+function coachesOf(m){return Object.keys(S.coaches).filter(function(k){return S.coaches[k].members.indexOf(m)>=0;});}
+function wireClasses(m,k){
+  if(m.cmap) return;
+  m.cmap={}; m.cmap[k]=(m.classes||[]).slice(); delete m.classes;
+  Object.defineProperty(m,"classes",{configurable:true,enumerable:true,
+    get:function(){var self=this;
+      if(S.coach==="all"||!S.coaches[S.coach]){var u=[]; Object.keys(self.cmap).forEach(function(c){if(S.coaches[c]&&S.coaches[c].members.indexOf(self)>=0) self.cmap[c].forEach(function(x){if(u.indexOf(x)<0)u.push(x);});}); return u;}
+      return (self.cmap[S.coach]||[]).slice();},
+    set:function(v){var k2=(S.coach==="all"||!S.coaches[S.coach])?(coachesOf(this)[0]||"martha"):S.coach; this.cmap[k2]=(v||[]).slice();}});
+}
+Object.keys(S.coaches).forEach(function(k){S.coaches[k].members.forEach(function(m){wireClasses(m,k);});});
+// Deleting a lady removes everything about her: her place in every trainer's list, PRs, floater sessions, messages.
+function purgeMember(m){
+  Object.keys(S.coaches).forEach(function(k){var a=S.coaches[k].members, i=a.indexOf(m); if(i>=0) a.splice(i,1);});
+  S.prs=S.prs.filter(function(p){return p.mid!==m.id;});
+  S.visits=S.visits.filter(function(v){return v.mid!==m.id;});
+  S.outbox=S.outbox.filter(function(o){return o.mid!==m.id;});
+  delete S.pickups[m.id]; delete S.open[m.id]; m.active=false; m.cmap={};
+  if(S.spots){S.spots=S.spots.filter(function(sp){return sp.by!==m.id;}); S.spots.forEach(function(sp){if(sp.taken===m.id){sp.taken=null; sp.kind=null;}}); S.notes=S.notes.filter(function(n){return n.to!==m.id;});}
+  if(S.coach==="all") S.members=allMembers();
+}
+function allMembers(){var a=[]; Object.keys(S.coaches).forEach(function(k){S.coaches[k].members.forEach(function(m){if(a.indexOf(m)<0) a.push(m);});}); return a;}
+var DAYS=["Mon","Tues","Wed","Thur","Fri","Sat","Sun"];
+function classSortKey(c){var p=c.split(" "), d=DAYS.indexOf(p[0]); var t=(d<0?c:p.slice(1).join(" ")), m=t.match(/(\d+):(\d+)\s*(am|pm)?/i)||[0,99,0], h=Number(m[1]);
+  if(m[3]&&/pm/i.test(m[3])&&h<12) h+=12; else if(!m[3]&&h<6) h+=12; return (d<0?9:d)*10000+h*100+Number(m[2]);}
+function allClasses(){var seen={}; Object.keys(S.coaches).forEach(function(k){S.coaches[k].classes.forEach(function(c){seen[c]=1;});});
+  return Object.keys(seen).sort(function(a,b){return classSortKey(a)-classSortKey(b);});}
+function coachOf(m){var k=Object.keys(S.coaches).filter(function(c){return S.coaches[c].members.indexOf(m)>=0;})[0]; return k||"martha";}
+function trainerName(k){return S.coaches[k].label.replace(/'s groups?$/,"");}
+function trainersOf(m){return coachesOf(m).map(trainerName).join(" & ");}
+function showTrainers(m){return S.coach==="all"||coachesOf(m).length>1;}
+function coachLabel(){return S.coach==="all"?"All ladies":S.coaches[S.coach].label;}
+function setCoach(c){
+  if((c!=="all"&&!S.coaches[c])||S.coach===c) return;
+  S.coach=c;
+  if(c==="all"){S.members=allMembers(); CLASSES=allClasses();} else {S.members=S.coaches[c].members; CLASSES=S.coaches[c].classes;}
+  S.cls=CLASSES[0]; SHEETCLS=CLASSES[0]; S.filter="All"; S.q=""; S.open={}; SHEETOPEN={};
+  if(TV.on) TV.cls=CLASSES[0];
+  var mm=S.members.filter(function(m){return m.active&&m.type==="Monthly";}).sort(sortByName);
+  S.her={id:mm.length?mm[0].id:null, month:null, screen:"page"}; S.prWho=null;
+  render(); if(TV.on) renderTV();
+}
+
+function stageFor(d){
+  var day=d.getDate(), in2=addDays(d,2), in1=addDays(d,1);
+  if(in2.getDate()===1) return {type:"upcoming", month:mkey(in2)};
+  if(day===1) return {type:"due", month:mkey(d)};
+  if(day>=3 && day%2===1 && in1.getDate()!==1) return {type:"late", month:mkey(d)};
+  return null;
+}
+function owed(paid,month){if(!paid) return 1; var a=paid.split("-").map(Number), b=month.split("-").map(Number); return (b[0]*12+b[1])>(a[0]*12+a[1])?1:0;}
+function billingMonth(d){var in2=addDays(d,2); return (in2.getDate()<=2 && in2.getMonth()!==d.getMonth())?mkey(in2):mkey(d);}
+function weekOf(d){return Math.min(5, Math.ceil(d.getDate()/7));}
+function status(m){
+  if(m.type==="Floater") return "Floater";
+  var bm=billingMonth(S.today);
+  if(m.starts && m.starts>bm) return "New";
+  if(owed(m.paid,bm)<=0) return "Paid";
+  if(bm!==mkey(S.today)) return "Due soon";
+  return S.today.getDate()===1?"Due today":"Late";
+}
+function sClass(s){return s==="Paid"?"s-Paid":s==="Late"?"s-Late":(s==="Due today"||s==="Due soon")?"s-Due":s==="Floater"?"s-Float":s==="New"?"s-Paid":"s-Off";}
+function byId(id){return (typeof allMembers==="function"&&S.coaches?allMembers():S.members).filter(function(m){return m.id===id;})[0];}
+function first(m){return m.name.split(" ")[0];}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+function visitsOf(mid){var k=mkey(S.today); return S.visits.filter(function(v){return v.mid===mid&&v.month===k;});}
+function classVisits(cls,wk){var k=mkey(S.today); return S.visits.filter(function(v){return v.cls===cls&&v.wk===wk&&v.month===k;});}
+function bestE(mid,lift){var e=null; S.prs.forEach(function(p){if(p.mid===mid&&p.lift===lift&&(!e||p.lb>e.lb||(p.lb===e.lb&&(p.reps||0)>(e.reps||0))))e=p;}); return e;}
+function best(mid,lift){var e=bestE(mid,lift); return e?e.lb:0;}
+function wr(e,unit){return e.lb+(unit?' lb':'')+(e.reps?' × '+e.reps:'');}
+function sortByName(a,b){return a.name.localeCompare(b.name);}
+
+var TYPE_LABEL={upcoming:"Heads-up", due:"Due today", late:"Past due"};
+function buildMessage(type,m,month){
+  var mn=mlabel(month), total=dueAmt(m,month), parts=dueParts(m,month), line, subject;
+  if(type==="upcoming"){subject=S.gym+": "+mn+" dues coming up"; line="Friendly reminder: your $"+total+" dues for "+mn+(parts?" ("+parts+")":"")+" are due on the 1st.";}
+  else if(type==="due"){subject=S.gym+": "+mn+" dues are due today"; line="Your $"+total+" dues for "+mn+(parts?" ("+parts+")":"")+" are due today.";}
+  else {subject=S.gym+": "+mn+" dues are past due"; line="Your $"+total+" dues for "+mn+(parts?" ("+parts+")":"")+" are now past due. Please pay when you can.";}
+  return {subject:subject, line:line, total:total, sms:"Hi "+first(m)+"! "+S.gym+" here. "+line+" Tap to pay with Venmo (or if you stopped coming, tap to stop these messages): "};
+}
+function sendTo(m,type,month,test){
+  var msg=buildMessage(type,m,month), out=[];
+  if(m.email){S.outbox.unshift({id:"x"+Math.random(), when:new Date(S.today), mid:m.id, to:m.email, channel:"Email", type:type, month:month, msg:msg, test:!!test}); out.push("email");}
+  if(m.phone && S.texting){S.outbox.unshift({id:"x"+Math.random(), when:new Date(S.today), mid:m.id, to:m.phone, channel:"Text", type:type, month:month, msg:msg, test:!!test}); out.push("text");}
+  return out;
+}
+function runDay(d,quiet){
+  var k=dkey(d); if(S.sentDays[k]) return; S.sentDays[k]=true;
+  var st=stageFor(d); if(!st) return;
+  var names=[];
+  allMembers().forEach(function(m){
+    if(!m.active || m.type==="Floater") return;
+    if(owed(m.paid,st.month)<=0) return;
+    if(sendTo(m,st.type,st.month).length){m.last=new Date(d); names.push(m.name);}
+  });
+  if(names.length){
+    S.alerts.unshift({when:new Date(d), subject:names.length+" reminders sent today", body:names.join(", ")});
+    if(!quiet) toast(names.length+" reminder"+(names.length>1?"s":"")+" went out on "+dlabel(d));
+  }
+}
+function alertOwner(subject,body){S.alerts.unshift({when:new Date(S.today), subject:subject, body:body});}
+function nextReminder(){for(var n=1;n<45;n++){var d=addDays(S.today,n), s=stageFor(d); if(s) return {d:d,s:s};} return null;}
+
+var REMTABS=["messages","her","schedule"]; S.remTab="messages";
+function render(){
+  $("gymTitle").textContent=S.gym; $("dateLabel").textContent=dlabel(S.today);
+  if(S.coach==="all") S.members=allMembers();
+  document.body.setAttribute("data-tab",S.tab);
+  var sel=$("coachSel");
+  sel.innerHTML='<option value="all">All ladies</option>'+Object.keys(S.coaches).map(function(k){return '<option value="'+k+'">'+esc(trainerName(k))+'</option>';}).join("")+'<option value="__add">+ Add a new trainer…</option>';
+  sel.value=S.coach;
+  $("trainerActs").innerHTML='<button class="btn-ghost" data-act="addclass">Classes</button>'+(S.coach!=="all"&&S.coaches[S.coach]?'<button class="btn-ghost" data-act="edittrainer">Rename</button>':'');
+  var inRem=REMTABS.indexOf(S.tab)>=0; $("remBar").hidden=!inRem;
+  if(inRem){
+    $("remSeg").innerHTML=[["messages","Emails sent"],["schedule","Schedule & settings"]].map(function(x){return '<button data-act="remtab" data-v="'+x[0]+'" aria-pressed="'+(S.tab===x[0])+'">'+x[1]+'</button>';}).join("");
+    var nx=nextReminder(); $("remNote").innerHTML=nx?'Next automatic reminder: <b>'+dlabel(nx.d)+'</b> ('+TYPE_LABEL[nx.s.type].toLowerCase()+' for '+mlabel(nx.s.month)+') to everyone who hasn\'t paid. Floaters don\'t get $'+S.amount+' reminders. If Gmail\'s daily limit (100) is reached, the rest go out the next morning.':'';
+  }
+  document.querySelectorAll(".tab").forEach(function(t){var on=t.dataset.tab===S.tab||(t.dataset.tab==="rem"&&inRem); t.setAttribute("aria-selected", on?"true":"false");});
+  ["members","sheet","floaters","classes","prs","app","messages","her","schedule"].forEach(function(t){$("tab-"+t).hidden=t!==S.tab;});
+  ({members:renderMembers, sheet:renderSheet, floaters:renderFloaters, classes:renderClasses, prs:renderPRs, app:renderApp, messages:renderMessages, her:renderHer, schedule:renderSchedule})[S.tab]();
+}
+
+function memberCard(m){
+  var st=status(m), bm=mlabel(billingMonth(S.today));
+  var prs=LIFTS.map(function(l){var e=bestE(m.id,l); return e?'<span>'+SHORT[l]+' '+wr(e)+'</span>':'';}).filter(Boolean).join("");
+  var classes=(showTrainers(m)?'<span class="tag" style="color:var(--accent)">'+esc(trainersOf(m))+'</span> ':'')+(m.type==="Floater"?'<span class="tag">Floater · $'+S.floaterRate+'/session</span>':m.classes.map(function(c){return '<span class="tag">'+c+'</span>';}).join(" "));
+  var n=visitsOf(m.id).length;
+  var sub=st==="New"?'New member · first $'+S.amount+' due for '+mlabel(m.starts):st==="Paid"?'Paid for '+bm+(m.how?' · '+esc(m.how):''):m.type==="Floater"?n+' session'+(n===1?'':'s')+' this month · owes $'+(n*S.floaterRate)+' at month end':'Not paid for '+bm+(extrasFor(m,billingMonth(S.today)).length?' · $'+dueAmt(m,billingMonth(S.today))+' with extra class':'')+(m.last?' · last reminder '+dlabel(m.last):'');
+  var open=!!S.open[m.id];
+  var h='<article class="card"><div class="ctop"><div style="min-width:0"><div class="name">'+esc(m.name)+'</div>'+
+    '<div class="meta">'+sub+'</div></div><span class="badge '+sClass(st)+'">'+st+'</span></div>'+
+    '<div class="row">'+classes+'</div>'+(prs?'<div class="prline">'+prs+'</div>':'')+'<div class="acts">';
+  if(m.type!=="Floater" && st!=="Paid" && st!=="New") h+='<button class="btn-ghost" data-act="paid" data-id="'+m.id+'">Mark paid for '+bm+'</button>';
+  h+='<button class="btn-ghost" data-act="more" data-id="'+m.id+'" aria-expanded="'+open+'">'+(open?'Less':'More')+'</button></div>';
+  if(open){
+    h+='<div class="meta">'+[esc(m.phone),esc(m.email)].filter(Boolean).join(" · ")+'</div><div class="acts">'+
+      '<button class="btn-ghost" data-act="edit" data-id="'+m.id+'">Edit</button>'+
+      '<button class="btn-ghost" data-act="logpr" data-id="'+m.id+'">Log a PR</button>'+
+      (m.type!=="Floater"?'<button class="btn-ghost" data-act="test" data-id="'+m.id+'">Send test reminder</button><button class="btn-ghost" data-act="viewher" data-id="'+m.id+'">Her app link</button>':'')+
+      '<button class="btn-ghost btn-danger" data-act="delete" data-id="'+m.id+'">Delete</button></div>';
+  }
+  return h+'</article>';
+}
+
+function renderMembers(){
+  var all=S.members.filter(function(m){return m.active&&m.type==="Monthly";});
+  var monthly=all;
+  var flN=S.members.filter(function(m){return m.active&&m.type==="Floater";}).length;
+  var paidN=monthly.filter(function(m){return status(m)==="Paid";}).length, newN=monthly.filter(function(m){return status(m)==="New";}).length;
+  var bm=mlabel(billingMonth(S.today)), nx=nextReminder();
+  var h='<div class="stack"><div class="stats">'+
+    '<div class="stat good"><div class="n">'+paidN+'</div><div class="l">paid '+bm+'</div></div>'+
+    '<div class="stat bad"><div class="n">'+(monthly.length-paidN-newN)+'</div><div class="l">not paid</div></div>'+
+    '<div class="stat"><div class="n">$'+monthly.filter(function(m){return status(m)==="Paid";}).reduce(function(t,m){return t+dueAmt(m,billingMonth(S.today));},0).toLocaleString()+'</div><div class="l">collected</div></div>'+
+    '<div class="stat"><div class="n">'+all.length+'</div><div class="l">members</div></div></div>';
+  var counts={All:all.length,"Not paid":0,Paid:0};
+  monthly.forEach(function(m){var x=status(m); if(x==="Paid") counts.Paid++; else if(x!=="New") counts["Not paid"]++;});
+  h+='<div class="row" style="justify-content:space-between"><div class="chips" role="group" aria-label="Show">';
+  ["All","Not paid","Paid"].forEach(function(k){h+='<button class="chip" data-act="filter" data-v="'+k+'" aria-pressed="'+(S.filter===k)+'">'+k+' '+counts[k]+'</button>';});
+  h+='</div><div class="seg" role="group" aria-label="Order"><button data-act="view" data-v="class" aria-pressed="'+(S.view==="class")+'">By class</button><button data-act="view" data-v="az" aria-pressed="'+(S.view==="az")+'">A–Z</button></div></div>';
+  h+='<div class="row"><input id="search" class="grow" placeholder="Search name, phone or email" value="'+esc(S.q)+'" aria-label="Search"><button class="btn-primary" data-act="add">+ Add a lady</button></div>';
+  var q=S.q.trim().toLowerCase();
+  var list=all.filter(function(m){
+    var st=status(m);
+    if(S.filter==="Paid"&&st!=="Paid") return false;
+    if(S.filter==="Not paid"&&(st==="Paid"||st==="New")) return false;
+    return !q||(m.name+" "+m.phone+" "+m.email).toLowerCase().indexOf(q)>=0;
+  });
+  if(!list.length) h+='<div class="empty">Nobody matches.</div>';
+  else if(S.view==="az") h+=list.slice().sort(sortByName).map(memberCard).join("");
+  else CLASSES.forEach(function(cl){
+    var g=list.filter(function(m){return m.classes[0]===cl;});
+    if(!g.length) return;
+    h+='<div class="grouphead"><h3>'+cl+'</h3><span class="small muted">'+g.length+' '+(g.length===1?'lady':'ladies')+'</span></div>'+g.map(memberCard).join("");
+  });
+  $("tab-members").innerHTML=h+'</div>';
+  var s=$("search"); s.addEventListener("input",function(){S.q=s.value; var p=s.selectionStart; renderMembers(); var n=$("search"); n.focus(); n.setSelectionRange(p,p);});
+}
+
+var SHEETCLS="Tues 10:15", SHEETOPEN={};
+function editRow(m){
+  var st=status(m), pill;
+  if(m.type==="Floater"){var n=visitsOf(m.id).length; pill='<span class="wr"><input class="cell sess" type="number" min="0" inputmode="numeric" data-edit="sess" data-id="'+m.id+'" value="'+n+'" aria-label="'+esc(m.name)+' sessions"><span class="small muted"> sessions × $'+S.floaterRate+' = <b style="color:var(--ink)">$'+(n*S.floaterRate)+'</b></span></span>';}
+  else{var pv=(st==="Paid")?"Paid":(st==="New")?"New":"Not paid";
+    pill='<select class="cell sel '+(pv==="Paid"?"s-Paid":pv==="New"?"s-New":"s-Late")+'" data-edit="paid" data-id="'+m.id+'" aria-label="'+esc(m.name)+' paid">'+
+      (pv==="New"?'<option selected>New</option>':'')+'<option'+(pv==="Paid"?' selected':'')+'>Paid</option><option'+(pv==="Not paid"?' selected':'')+'>Not paid</option></select>';}
+  return '<div class="srow"><div class="stop"><input class="cell namecell" data-edit="name" data-id="'+m.id+'" value="'+esc(m.name)+'" aria-label="Name">'+pill+
+    '<span class="row" style="gap:6px">'+(m.type==="Floater"?'<button class="btn-ghost" style="padding:4px 10px" data-act="join" data-id="'+m.id+'">Make member</button>':'')+'<button class="btn-ghost btn-danger" style="padding:4px 10px" data-act="delete" data-id="'+m.id+'">Delete</button><button class="btn-ghost" style="padding:4px 10px" data-act="sheetopen" data-id="'+m.id+'">Done</button></span></div><div class="lifts">'+
+    LIFTS.map(function(l){var e=bestE(m.id,l); return '<div class="lcell"><span class="ll">'+(l==="Shoulder Press"?"Shoulder":l==="Bench Press"?"Bench":l)+'</span><span class="wr"><input class="cell lbcell" type="number" min="0" inputmode="numeric" data-edit="pr" data-id="'+m.id+'" data-lift="'+l+'" value="'+(e?e.lb:"")+'" placeholder="lb" aria-label="'+esc(m.name)+' '+l+' weight"><span class="x">×</span><input class="cell repcell" type="number" min="1" inputmode="numeric" data-edit="reps" data-id="'+m.id+'" data-lift="'+l+'" value="'+(e&&e.reps?e.reps:"")+'" placeholder="reps" aria-label="'+esc(m.name)+' '+l+' reps"></span></div>';}).join("")+'</div></div>';
+}
+var TV={on:false, cls:null, paid:false, edit:false};
+function tvClasses(){return CLASSES.filter(function(c){return S.members.some(function(m){return m.active&&m.type==="Monthly"&&m.classes.indexOf(c)>=0;});});}
+function renderTV(){
+  var root=$("tvRoot");
+  if(!TV.on){root.innerHTML=""; document.body.style.overflow=""; return;}
+  document.body.style.overflow="hidden";
+  var g=S.members.filter(function(m){return m.active&&m.type==="Monthly"&&m.classes.indexOf(TV.cls)>=0;}).sort(sortByName);
+  var tsp=(S.spots||[]).filter(function(sp){return sp.cls===TV.cls&&(S.coach==="all"||sp.coach===S.coach)&&spotLive(sp);});
+  var n=Math.max(g.length+tsp.length,1), cols=LIFTS.length+1;
+  var fs=Math.max(14,Math.min(window.innerWidth/(cols*6.4), (window.innerHeight*0.70)/((n+1)*1.9)));
+  var h='<div class="tv" style="--fs:'+fs.toFixed(1)+'px"><div class="tvbar"><button data-act="tvprev" aria-label="Previous class">‹</button>'+
+    '<div class="tvtitle"><span>'+esc(S.gym)+' · '+esc(coachLabel())+'</span>'+esc(TV.cls)+'</div><button data-act="tvnext" aria-label="Next class">›</button>'+
+    '<div class="tvctl"><button data-act="tvedit" class="'+(TV.edit?'tvon':'')+'" aria-pressed="'+TV.edit+'">'+(TV.edit?'Done editing':'Edit')+'</button><button data-act="tvoff">Exit TV</button></div></div>'+
+    '<table class="tvtable"><thead><tr><th>Name</th>'+LIFTS.map(function(l){return '<th>'+l+'</th>';}).join("")+'</tr></thead><tbody>';
+  if(!g.length) h+='<tr><td colspan="'+cols+'">No one in this class yet.</td></tr>';
+  g.forEach(function(m){
+    var st=status(m), ok=st==="Paid"||st==="New";
+    if(TV.edit){
+      h+='<tr><td class="tvn"><span class="tvnwrap"><input class="tvin tvname" data-edit="name" data-id="'+m.id+'" value="'+esc(m.name)+'" aria-label="Name">'+
+        '<button class="tvtog" data-act="tvpaidtog" data-id="'+m.id+'">'+(ok?'Paid':'Not paid')+'</button></span></td>'+
+        LIFTS.map(function(l){var e=bestE(m.id,l); return '<td><span class="tvwr"><input class="tvin tvlb" type="number" min="0" inputmode="numeric" data-edit="pr" data-id="'+m.id+'" data-lift="'+l+'" value="'+(e?e.lb:"")+'" placeholder="–" aria-label="'+esc(m.name)+' '+l+' weight"><i>×</i><input class="tvin tvreps" type="number" min="1" inputmode="numeric" data-edit="reps" data-id="'+m.id+'" data-lift="'+l+'" value="'+(e&&e.reps?e.reps:"")+'" placeholder="–" aria-label="'+esc(m.name)+' '+l+' reps"></span></td>';}).join("")+'</tr>';
+    } else
+    var out=tsp.filter(function(sp){return sp.by===m.id;})[0];
+    h+='<tr'+(out?' class="tvout"':'')+'><td class="tvn">'+esc(m.name)+' <small class="np">('+(out?'out '+spotWhen(out):(ok?'paid':'not paid'))+')</small></td>'+
+      LIFTS.map(function(l){var e=bestE(m.id,l); return e?'<td><b>'+e.lb+'</b>'+(e.reps?'<i> × '+e.reps+'</i>':'')+'</td>':'<td class="tvd">–</td>';}).join("")+'</tr>';
+  });
+  tsp.forEach(function(sp){var tk=sp.taken?byId(sp.taken):null;
+    h+='<tr class="tvspot"><td class="tvn">'+(tk?esc(tk.name)+' <small class="np">('+(sp.kind==="floater"?'floater':sp.kind==="extra"?'extra class':'switched in')+' · '+spotWhen(sp)+')</small>':'<span class="tvopen">Open spot</span> <small class="np">('+spotWhen(sp)+')</small>')+'</td>'+
+      LIFTS.map(function(l){var e=tk?bestE(tk.id,l):null; return e?'<td><b>'+e.lb+'</b>'+(e.reps?'<i> × '+e.reps+'</i>':'')+'</td>':'<td class="tvd">–</td>';}).join("")+'</tr>';});
+  h+='</tbody></table>'+(function(){if(!S.news||TV.edit) return ''; var tn2=S.news.filter(function(n){return !n.by||n.by==="gym"||((S.coach==="all"||n.by===S.coach)&&(!n.cls||n.cls===TV.cls)&&S.coaches[n.by]&&S.coaches[n.by].classes.indexOf(TV.cls)>=0);})[0];
+    return tn2?'<div class="tvnews"><b>'+esc(newsWho(tn2).from)+'</b> '+esc(tn2.text)+'</div>':'';})()+'<div class="tvfoot">'+(TV.edit?'Tap a box to change it. Press Enter to save. Tap Paid / Not paid to switch it.':'PRs in pounds × reps')+'</div></div>';
+  root.innerHTML=h;
+}
+window.addEventListener("resize",function(){if(TV.on) renderTV();});
+var LIFTAB={"Dead lift":"DL","Squat":"SQ","Hip Thrust":"HT","Bench Press":"BP","Shoulder Press":"SP","Leg Press":"LP"};
+function renderSheet(){
+  var h='<div class="stack"><div class="row" style="justify-content:space-between"><div><h2>'+MONTHS[S.today.getMonth()]+' spreadsheet</h2><span class="small muted">PRs: pounds × reps</span></div><button class="btn-primary" data-act="tvon">Show on TV</button></div>'+
+    '<div class="chips" role="group" aria-label="Class">';
+  CLASSES.concat(["Floaters","All"]).forEach(function(c){h+='<button class="chip" data-act="sheetcls" data-v="'+c+'" aria-pressed="'+(SHEETCLS===c)+'">'+(c==="All"?"All classes":c)+'</button>';}); h+='';
+  h+='</div><div class="slist">';
+  var groups=(SHEETCLS==="All"?CLASSES.concat(["Floaters"]):[SHEETCLS]);
+  groups.forEach(function(cl){
+    var g=S.members.filter(function(m){return m.active&&(cl==="Floaters"?m.type==="Floater":(m.type==="Monthly"&&m.classes.indexOf(cl)>=0));}).sort(sortByName);
+    if(!g.length && SHEETCLS==="All") return;
+    var paidN=g.filter(function(m){var x=status(m);return x==="Paid"||x==="New";}).length;
+    h+='<div class="sgroup"><div class="shead">'+cl+' <span>· '+g.length+' '+(g.length===1?'lady':'ladies')+(cl==="Floaters"?'':' · '+paidN+' paid')+'</span></div>';
+    if(!g.length){h+='<div class="srow muted">No one in this class yet.</div></div>'; return;}
+    h+='<table class="ctable"><colgroup><col class="cname">'+LIFTS.map(function(){return '<col>';}).join("")+'</colgroup>'+
+      '<thead><tr><th>Name</th>'+LIFTS.map(function(l){return '<th title="'+l+'"><span class="abbr">'+LIFTAB[l]+'</span><span class="full">'+l+'</span></th>';}).join("")+'</tr></thead><tbody>';
+    g.forEach(function(m){
+      var st=status(m), ok=m.type==="Floater"||st==="Paid"||st==="New";
+      var extra=m.type==="Floater"?' <span class="owe">$'+(visitsOf(m.id).length*S.floaterRate)+'</span>':'';
+      var open=!!SHEETOPEN[m.id];
+      h+='<tr class="crow'+(open?' on':'')+'" data-act="sheetopen" data-id="'+m.id+'" tabindex="0" aria-expanded="'+open+'"><td class="nm">'+esc(m.name)+extra+(m.type==="Floater"?'':' <small class="np">('+(ok?'paid':'not paid')+')</small>')+(showTrainers(m)?'<span class="where">'+esc(trainersOf(m))+'</span>':'')+'</td>'+
+        LIFTS.map(function(l){var e=bestE(m.id,l); return e?'<td><b>'+e.lb+'</b>'+(e.reps?'<i>×'+e.reps+'</i>':'')+'</td>':'<td class="dash">–</td>';}).join("")+'</tr>';
+      if(open) h+='<tr class="erow"><td colspan="'+(1+LIFTS.length)+'">'+editRow(m)+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  h+='</div><p class="small muted" style="margin:0">Every lady in the class on one screen. Tap a lady to change her name, paid, or PRs. DL dead lift · SQ squat · HT hip thrust · BP bench · SP shoulder · LP leg press.</p></div>';
+  $("tab-sheet").innerHTML=h;
+}
+
+function renderFloaters(){
+  var fl=S.members.filter(function(m){return m.active&&m.type==="Floater";}).sort(sortByName), tot=0;
+  fl.forEach(function(m){tot+=visitsOf(m.id).length*S.floaterRate;});
+  var h='<div class="stack"><div class="row" style="justify-content:space-between"><div><h2>Floaters</h2><p class="muted small" style="margin:0">Ladies who come when there\'s room in a class, not every week. $'+S.floaterRate+' each class she comes to. They don\'t get the $'+S.amount+' reminders.</p></div>'+
+    '<button class="btn-primary" data-act="addfloater">+ Add a floater</button></div>'+
+    '<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><div class="n">'+fl.length+'</div><div class="l">floaters</div></div>'+
+    '<div class="stat"><div class="n">$'+tot+'</div><div class="l">owed for '+MONTHS[S.today.getMonth()]+' so far</div></div></div>';
+  h+='<div class="note">Use <b>− / +</b> to set how many sessions she came this month.</div>';
+  if(!fl.length) h+='<div class="empty">No floaters right now. Tap <b>+ Add a floater</b> for someone who comes now and then.</div>';
+  fl.forEach(function(m){
+    var vs=visitsOf(m.id), n=vs.length;
+    var prs=LIFTS.map(function(l){var e=bestE(m.id,l); return e?'<span>'+SHORT[l]+' '+wr(e)+'</span>':'';}).filter(Boolean).join("");
+    h+='<article class="card"><div class="ctop"><div style="min-width:0"><div class="name">'+esc(m.name)+'</div><div class="meta">'+[esc(m.phone),esc(m.email)].filter(Boolean).join(" · ")+'</div></div>'+
+      '<div><div class="stepper"><button data-act="fsess" data-id="'+m.id+'" data-v="-1" aria-label="One less session">−</button><span class="v">'+n+'</span><button data-act="fsess" data-id="'+m.id+'" data-v="1" aria-label="One more session">+</button></div><div class="steplbl">sessions</div></div></div>'+
+      '<div class="meta">Owes <b style="color:var(--ink)">$'+(n*S.floaterRate)+'</b> for '+MONTHS[S.today.getMonth()]+' ('+n+' × $'+S.floaterRate+')</div>'+
+      (vs.some(function(v){return v.cls;})?'<div class="row">'+vs.filter(function(v){return v.cls;}).map(function(v){return '<span class="tag">'+v.cls+' · wk '+v.wk+'</span>';}).join(" ")+'</div>':'')+
+      (prs?'<div class="prline">'+prs+'</div>':'')+
+      '<div class="acts"><button class="btn-primary" data-act="join" data-id="'+m.id+'">Make her a member</button>'+
+      '<button class="btn-ghost" data-act="edit" data-id="'+m.id+'">Edit</button><button class="btn-ghost" data-act="logpr" data-id="'+m.id+'">Log a PR</button>'+
+      '<button class="btn-ghost btn-danger" data-act="delete" data-id="'+m.id+'">Delete</button></div></article>';
+  });
+  $("tab-floaters").innerHTML=h+'</div>';
+}
+var join={classes:[], start:"next"};
+function openJoin(id){
+  var m=byId(id), ks=coachesOf(m); join={id:id, coaches:ks.length?ks:[Object.keys(S.coaches)[0]], cmap:{}, start:"next"};
+  var n=visitsOf(id).length, cm=MONTHS[S.today.getMonth()];
+  modal('<h2>Make '+esc(m.name)+' a member</h2><p class="muted" style="margin:6px 0 0">She moves from Floaters to Members, pays $'+S.amount+' a month, and starts getting the $'+S.amount+' reminders.</p>'+
+    '<label>Trainers</label><div class="pick" id="jCoach"></div>'+
+    '<label>Her classes (pick as many as she comes to)</label><div id="jClasses"></div>'+
+    '<label>Start paying $'+S.amount+'</label><div class="pick" id="jStart"></div>'+
+    (n?'<p class="small muted" style="margin:10px 0 0">Her '+n+' floater session'+(n===1?'':'s')+' in '+cm+' ($'+(n*S.floaterRate)+') are still owed.</p>':'')+
+    '<div class="err" id="jErr"></div><div class="row"><button class="btn-ghost grow" data-act="close-modal">Cancel</button><button class="btn-primary grow" data-act="dojoin">Make her a member</button></div>');
+  drawJoin();
+}
+function drawJoin(){
+  $("jCoach").innerHTML=Object.keys(S.coaches).map(function(k){return '<button data-act="jcoach" data-v="'+k+'" aria-pressed="'+(join.coaches.indexOf(k)>=0)+'">'+esc(trainerName(k))+'</button>';}).join("");
+  $("jClasses").innerHTML=join.coaches.length?join.coaches.map(function(k){var picked=join.cmap[k]||[], list=S.coaches[k].classes;
+    return '<div class="fgrp"><div class="fgrpname">'+esc(trainerName(k))+'</div><div class="pick">'+(list.length?list.map(function(c){return '<button data-act="jclass" data-k="'+k+'" data-v="'+esc(c)+'" aria-pressed="'+(picked.indexOf(c)>=0)+'">'+esc(c)+'</button>';}).join(""):'<span class="small muted">No class times for this trainer yet</span>')+'</div></div>';}).join(""):'<span class="small muted">Pick her trainer first.</span>';
+  var cm=mlabel(billingMonth(S.today)), nm=mlabel(mkey(addMonths(new Date(S.today.getFullYear(),S.today.getMonth(),15,12),1)));
+  if(cm===nm) nm=mlabel(mkey(addMonths(S.today,2)));
+  $("jStart").innerHTML='<button data-act="jstart" data-v="now" aria-pressed="'+(join.start==="now")+'">This month ('+cm+')</button><button data-act="jstart" data-v="next" aria-pressed="'+(join.start==="next")+'">Next month ('+nm+')</button>';
+}
+
+function renderClasses(){
+  var h='<div class="stack"><div class="row" style="justify-content:space-between"><h2>'+MONTHS[S.today.getMonth()]+' check-off</h2><div class="seg" role="group" aria-label="Week">';
+  for(var w=1;w<=5;w++) h+='<button data-act="week" data-v="'+w+'" aria-pressed="'+(S.week===w)+'">Wk '+w+'</button>';
+  h+='</div></div><div class="chips" role="group" aria-label="Class">';
+  CLASSES.forEach(function(c){h+='<button class="chip" data-act="cls" data-v="'+c+'" aria-pressed="'+(S.cls===c)+'">'+c+'</button>';}); h+='';
+  h+='</div>';
+  {
+    var g=S.members.filter(function(m){return m.active&&m.classes.indexOf(S.cls)>=0;}).sort(sortByName);
+    var here=g.filter(function(m){return att(S.cls,m.id,S.week);}).length, cv=classVisits(S.cls,S.week);
+    h+='<p class="muted small" style="margin:0">'+here+' of '+g.length+' members here'+(cv.length?' + '+cv.length+' floater'+(cv.length===1?'':'s'):'')+' in week '+S.week+'. Tap the circle to check her in. Pickup spots are $'+S.pickupRate+' each.</p>';
+    g.forEach(function(m){
+      var st=status(m), n=S.pickups[m.id]||0, dc=(st==="Paid"||st==="New")?"var(--paid)":"var(--late)";
+      var also=m.classes.length>1?' · also '+m.classes.filter(function(c){return c!==S.cls;}).join(", "):'';
+      h+='<div class="checkrow"><div style="min-width:0"><div class="name">'+esc(m.name)+'</div><div class="meta"><span class="dot" style="background:'+dc+'"></span>'+(st==="Paid"?'Paid':st==="New"?'New member':'Not paid')+also+'</div></div>'+
+        '<div><div class="stepper"><button data-act="pick" data-id="'+m.id+'" data-v="-1" aria-label="One less pickup spot">−</button><span class="v">'+n+'</span><button data-act="pick" data-id="'+m.id+'" data-v="1" aria-label="One more pickup spot">+</button></div><div class="steplbl">pickup</div></div>'+
+        '<button class="here" data-act="here" data-id="'+m.id+'" aria-pressed="'+att(S.cls,m.id,S.week)+'" aria-label="'+esc(m.name)+' here">✓</button></div>';
+    });
+    if(!g.length) h+='<div class="empty">No one in this class yet. Add a lady on Members and pick this class.</div>';
+    h+='<div class="grouphead"><h3>Floaters this week</h3><span class="small muted">$'+S.floaterRate+' each</span></div>';
+    cv.forEach(function(v,i){var fm=byId(v.mid); if(!fm) return;
+      h+='<div class="checkrow" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="name">'+esc(fm.name)+'</div><div class="meta"><span class="dot" style="background:var(--float)"></span>Floater · $'+S.floaterRate+' for this class</div></div>'+
+        '<button class="btn-ghost" data-act="unvisit" data-id="'+v.mid+'" aria-label="Take '+esc(fm.name)+' off this class">Remove</button></div>';});
+    h+='<button class="btn-ghost" style="justify-self:start" data-act="addvisit">+ A floater came to this class</button>';
+    var allPk=0; Object.keys(S.pickups).forEach(function(k){allPk+=S.pickups[k];});
+    h+='<div class="note">Pickup spots this month: <b>'+allPk+'</b> × $'+S.pickupRate+' = <b>$'+(allPk*S.pickupRate)+'</b> (all classes).</div>';
+  }
+  $("tab-classes").innerHTML=h+'</div>';
+}
+
+function renderPRs(){
+  var act=S.members.filter(function(m){return m.active;}).sort(sortByName);
+  if(!S.prWho||!byId(S.prWho)) S.prWho=act.length?act[0].id:null;
+  var opts=act.map(function(m){return '<option value="'+m.id+'"'+(m.id===S.prWho?' selected':'')+'>'+esc(m.name)+'</option>';}).join("");
+  var h='<div class="stack"><div class="panel"><h2>Log a PR</h2><div class="prform">'+
+    '<div><label for="prWho">Lady</label><select id="prWho">'+opts+'</select></div>'+
+    '<div><label for="prLift">Lift</label><select id="prLift">'+LIFTS.map(function(l){return '<option'+(l===S.prLift?' selected':'')+'>'+l+'</option>';}).join("")+'</select></div>'+
+    '<div class="row" style="flex-wrap:nowrap"><div class="grow"><label for="prLb">Weight (lb)</label><input id="prLb" type="number" inputmode="numeric" placeholder="135"></div>'+
+    '<div class="grow"><label for="prReps">Reps</label><input id="prReps" type="number" inputmode="numeric" placeholder="5"></div></div>'+
+    '<div style="align-self:end;padding-top:12px"><button class="btn-primary" style="width:100%" data-act="savepr">Save PR</button></div></div><div class="err" id="prErr"></div></div>';
+  h+='<h2>Top lifts</h2><div class="chips" role="group" aria-label="Lift">';
+  LIFTS.forEach(function(l){h+='<button class="chip" data-act="prlift" data-v="'+l+'" aria-pressed="'+(S.prLift===l)+'">'+l+'</button>';});
+  h+='</div>';
+  var rows=act.map(function(m){var e=bestE(m.id,S.prLift); return {m:m,b:e?e.lb:0,e:e};}).filter(function(x){return x.b>0;}).sort(function(a,b){return b.b-a.b||((b.e.reps||0)-(a.e.reps||0));});
+  h+='<div class="board">'+(rows.length?rows.slice(0,8).map(function(x,i){return '<div class="boardrow"><span class="rank">'+(i+1)+'</span><span class="name" style="font-size:16px">'+esc(x.m.name)+'</span><span class="big">'+wr(x.e,true)+'</span></div>';}).join(""):'<div class="empty">No '+S.prLift.toLowerCase()+' PRs yet.</div>')+'</div>';
+  h+='<h2>Recent PRs</h2><div class="feed">';
+  S.prs.slice().sort(function(a,b){return b.date-a.date;}).slice(0,10).forEach(function(p){
+    var m=byId(p.mid); if(!m) return;
+    var prev=0; S.prs.forEach(function(q){if(q!==p&&q.mid===p.mid&&q.lift===p.lift&&q.date<p.date&&q.lb>prev) prev=q.lb;});
+    h+='<div class="feeditem"><div style="min-width:0"><div class="name" style="font-size:16px">'+esc(m.name)+'</div><div class="meta">'+p.lift+' · '+dlabel(p.date)+'</div></div><div style="text-align:right"><div class="big">'+wr(p,true)+'</div>'+(prev&&p.lb>prev?'<div class="up">+'+(p.lb-prev)+' from '+prev+'</div>':'')+'</div></div>';
+  });
+  $("tab-prs").innerHTML=h+'</div></div>';
+  $("prWho").addEventListener("change",function(e){S.prWho=e.target.value;});
+  $("prLift").addEventListener("change",function(e){S.prLift=e.target.value;});
+}
+
+function emailHtml(o){
+  var m=byId(o.mid)||{name:"(removed)"};
+  return '<div class="email"><div class="hdr"><b>'+esc(S.gym)+'</b> to '+esc(o.to)+'<br>'+esc((o.test?"[TEST] ":"")+o.msg.subject)+'</div><div class="bd">'+
+    '<p>Hi '+esc(first(m))+',</p><p>'+esc(o.msg.line)+'</p>'+
+    '<p><button class="ebtn" style="background:#008CFF" data-act="open-her" data-id="'+o.mid+'" data-m="'+o.month+'" data-go="venmo">Pay $'+o.msg.total+' with Venmo</button></p>'+
+    '<p style="font-size:14px;color:#555">Not taking classes anymore?</p>'+
+    '<p><button class="ebtn" style="background:#8b9096" data-act="open-her" data-id="'+o.mid+'" data-m="'+o.month+'" data-go="stopask">I stopped coming – remove me</button></p>'+
+    '<p>Thank you!<br>'+esc(S.gym)+'</p></div></div>';
+}
+function textHtml(o){
+  return '<div class="phone"><div class="bar">Gym number · '+dlabel(o.when)+'</div><div class="bubble">'+esc(o.msg.sms)+
+    '<button class="lnk" data-act="open-her" data-id="'+o.mid+'" data-m="'+o.month+'" data-go="page">script.google.com/…/exec?id='+o.mid+'</button></div>'+
+    '<div class="small muted" style="text-align:center">Tap the link to see what she sees.</div></div>';
+}
+function renderMessages(){
+  var h='<div class="stack">';
+  if(!S.outbox.length) h+='<div class="empty">No reminder emails yet. They go out by themselves at 10 AM on reminder days.</div>';
+  else{
+    if(!S.outbox.some(function(o){return o.id===S.selMsg;})) S.selMsg=S.outbox[0].id;
+    var sel=S.outbox.filter(function(o){return o.id===S.selMsg;})[0];
+    h+='<div class="twocol"><div class="stack"><h2>What she got</h2>'+(sel.channel==="Email"?emailHtml(sel):textHtml(sel))+'</div><div class="stack"><h2>Sent ('+S.outbox.length+')</h2><div class="msglist">';
+    S.outbox.slice(0,40).forEach(function(o){var m=byId(o.mid);
+      h+='<button class="msg" data-act="selmsg" data-id="'+o.id+'" aria-current="'+(o.id===S.selMsg)+'"><span class="kind">'+o.channel+'</span><span style="min-width:0"><b>'+esc(m?m.name:"(removed)")+'</b><br><span class="small muted">'+(o.test?'Test · ':'')+TYPE_LABEL[o.type]+' · '+mlabel(o.month)+'</span></span><span class="small muted">'+dlabel(o.when)+'</span></button>';});
+    h+='</div></div></div>';
+  }
+  h+='<h2 style="margin-top:12px">Updates (also emailed to the gym each evening)</h2>';
+  if(!S.alerts.length) h+='<div class="note">When a lady pays, signs up, or removes herself, it shows up here.</div>';
+  else{h+='<div class="msglist">'; S.alerts.slice(0,30).forEach(function(a){h+='<div class="msg" style="cursor:default"><span class="kind">Email</span><span style="min-width:0"><b>'+esc(a.subject)+'</b><br><span class="small muted">'+esc(a.body)+'</span></span><span class="small muted">'+dlabel(a.when)+'</span></div>';}); h+='</div>';}
+  $("tab-messages").innerHTML=h+'</div>';
+}
+
+function renderHer(){
+  var list=S.members.filter(function(m){return m.active&&m.type==="Monthly";}).sort(sortByName);
+  if(!byId(S.her.id)&&S.her.screen!=="stopped"&&list.length) S.her={id:list[0].id,month:null,screen:"page"};
+  if(byId(S.her.id)&&!byId(S.her.id).active&&S.her.screen!=="stopped"&&list.length) S.her={id:list[0].id,month:null,screen:"page"};
+  var opts=list.map(function(m){return '<option value="'+m.id+'"'+(m.id===S.her.id?' selected':'')+'>'+esc(m.name)+'</option>';}).join("");
+  var h='<div class="twocol"><div class="stack"><h2>Her pay page</h2><p class="muted" style="margin:0">This opens when she taps the link in her text or a button in her email. She sees her own class and PRs at the bottom, never anyone else\'s. Try the buttons.</p>'+
+    '<label for="herPick">Look at it as</label><select id="herPick">'+opts+'</select>'+
+    '<div class="note">Tapping <b>Pay with Venmo</b> marks her paid for the month, emails your wife, then opens Venmo with $'+S.amount+' filled in. Tapping <b>I stopped coming</b> takes her off your list.</div></div>'+
+    '<div class="phone"><div class="bar">'+esc(S.gym)+' · '+dlabel(S.today)+'</div><div class="ppage">'+herScreen(byId(S.her.id))+'</div></div></div>';
+  $("tab-her").innerHTML=h;
+  $("herPick").addEventListener("change",function(e){S.her={id:e.target.value,month:null,screen:"page"}; renderHer();});
+}
+function herInfo(m){
+  var cls=m.type==="Floater"?"Floater":m.classes.join(", ");
+  var rows=LIFTS.map(function(l){var e=bestE(m.id,l); return e?'<div class="hrow"><span>'+l+'</span><b>'+wr(e,true)+'</b></div>':'';}).filter(Boolean).join("");
+  return '<div class="herinfo"><div class="hlbl">Your class</div><div>'+esc(cls)+'</div><div class="hlbl" style="margin-top:8px">Your PRs</div>'+(rows||'<div class="muted small">No PRs yet. Your coach adds them when you hit one.</div>')+'</div>';
+}
+function herScreen(m){
+  if(S.her.screen==="stopped") return '<h3>All set</h3><p style="margin:0">Got it, '+esc((S.her.goneName||"").split(" ")[0])+'. You\'ve been removed and won\'t get any more texts or emails from us. We\'ll miss you!</p>';
+  if(!m) return '<h3>You\'re all set</h3><p style="margin:0">This link isn\'t active anymore.</p>';
+  var month=S.her.month||billingMonth(S.today), mn=mlabel(month), f=esc(first(m)), sc=S.her.screen;
+  if(sc==="venmo") return '<h3>Thanks, '+f+'!</h3><p style="margin:0">You won\'t get any more reminders for '+mn+'.</p>'+
+    '<div class="venmo-mock"><div class="small muted">Venmo app opens</div><div>Pay <b>@'+esc(S.venmo)+'</b></div><div class="amt">$'+dueAmt(m,month)+'</div><div class="small">Note: '+esc(S.gym)+' dues - '+mn+'</div></div>'+
+    '<p class="small muted" style="margin:0">In the real version the Venmo app opens right here with this filled in. She just taps Pay.</p><button class="plink" data-act="her-back">Back to her page</button>';
+  if(sc==="stopask") return '<h3>Stop messages?</h3><p style="margin:0">'+f+', are you no longer coming to '+esc(S.gym)+'? This removes you from the list and stops all texts and emails.</p>'+
+    '<button class="pbtn red" data-act="her-stop">Yes, remove me</button><button class="pbtn gray" data-act="her-back">No, go back</button>';
+  if(sc==="paidask") return '<h3>How did you pay?</h3><p style="margin:0">'+f+', tap how you paid your $'+dueAmt(m,month)+' for '+mn+'.</p>'+
+    '<button class="pbtn gray" data-act="her-paidhow" data-v="Cash">I paid with cash</button><button class="pbtn gray" data-act="her-paidhow" data-v="Check">I paid with a check</button>'+
+    '<button class="plink" data-act="her-back">Go back</button>';
+  if(sc==="paidother") return '<h3>Thank you!</h3><p style="margin:0">Thanks, '+f+'! You\'re marked as paid for '+mn+'. No more reminders this month.</p>';
+  if(owed(m.paid,month)<=0) return '<h3>All paid up</h3><p style="margin:0">Hi '+f+', you\'re paid for '+mn+'. Thank you!</p><button class="pbtn gray" data-act="her-stopask">I stopped coming – remove me</button>'+herInfo(m);
+  return '<h3>'+esc(S.gym)+' dues</h3><p style="margin:0">Hi '+f+'! Your dues for '+mn+': <b>$'+dueAmt(m,month)+'</b>'+(dueParts(m,month)?' <span class="small muted">('+dueParts(m,month)+')</span>':'')+'</p>'+
+    '<button class="pbtn venmo" data-act="her-venmo">Pay $'+dueAmt(m,month)+' with Venmo</button>'+
+    '<p class="small muted" style="margin:14px 0 0">Not taking classes anymore?</p><button class="pbtn gray" data-act="her-stopask">I stopped coming – remove me</button>'+
+    '<button class="plink" style="margin-top:10px" data-act="her-paidother">I already paid another way</button>'+herInfo(m);
+}
+
+function renderSchedule(){
+  var y=S.today.getFullYear(), mo=S.today.getMonth(), fd=new Date(y,mo,1,12), days=new Date(y,mo+1,0).getDate();
+  var h='<div class="stack"><h2>'+MONTHS[mo]+' '+y+'</h2><div class="legend"><span><span class="sw" style="background:var(--due-bg)"></span>Heads-up (2 days before)</span><span><span class="sw" style="background:var(--accent)"></span>Due on the 1st</span><span><span class="sw" style="background:var(--late-bg)"></span>Past due, every 2 days</span></div><div class="cal">';
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(d){h+='<div class="dow">'+d+'</div>';});
+  for(var i=0;i<fd.getDay();i++) h+='<div class="cday blank"></div>';
+  for(var d=1;d<=days;d++){var dt=new Date(y,mo,d,12), st=stageFor(dt), c=st?(st.type==="upcoming"?"up":st.type==="due"?"due":"late"):""; if(d===S.today.getDate()) c+=" today";
+    h+='<button class="cday '+c+'" data-act="goto" data-d="'+d+'" aria-label="'+dlabel(dt)+(st?', '+TYPE_LABEL[st.type]:'')+'">'+d+'</button>';}
+  h+='</div><div class="note">Reminders go out by themselves at 10 AM on the colored days, only to monthly members who haven\'t paid for that month. Tap a day to jump there.</div>';
+  h+='<div class="panel" style="max-width:480px"><h2>Settings</h2>'+
+    '<label for="sGym">Gym name</label><input id="sGym" value="'+esc(S.gym)+'">'+
+    '<label for="sVenmo">Venmo username</label><input id="sVenmo" value="'+esc(S.venmo)+'">'+
+    '<label>Monthly dues</label><div>$'+S.amount+' a month</div>'+
+    '<label for="sFloat">Floater price per session ($)</label><input id="sFloat" type="number" inputmode="decimal" value="'+S.floaterRate+'">'+
+    '<label for="sExtra">Member extra class ($)</label><input id="sExtra" type="number" inputmode="decimal" value="'+S.pickupRate+'">'+
+    '</div></div>';
+  $("tab-schedule").innerHTML=h;
+  $("sGym").addEventListener("input",function(e){S.gym=e.target.value||"Empowered Fitness"; $("gymTitle").textContent=S.gym;});
+  $("sVenmo").addEventListener("input",function(e){S.venmo=e.target.value.replace(/^@/,"")||"your-venmo";});
+  $("sFloat").addEventListener("input",function(e){var v=Number(e.target.value); if(v>0) S.floaterRate=v;});
+  $("sExtra").addEventListener("input",function(e){var v=Number(e.target.value); if(v>0) S.pickupRate=v;});
+}
+
+// ---------- Ladies' app: open spots, news, floater sign-ups ----------
+S.spots=[]; S.notes=[]; S.news=[]; S.pending=[]; S.app={id:null, screen:"home", spot:null}; S.apr={id:null, coaches:[]};
+var sid=1;
+allMembers().forEach(function(m){m.extras=[]; if(m.type==="Floater") m.approved=true;});
+S.newsBy=null; S.newsCls=null;
+S.news.push({id:"n0", by:"gym", cls:"", when:new Date(2026,9,8,12), text:"Welcome to the new Empowered Fitness app! Tap \"I can't make it\" if you'll miss class, so someone else can take your spot."});
+function newsFor(m,n){ if(!n.by||n.by==="gym") return true; if(coachesOf(m).indexOf(n.by)<0) return false; return !n.cls||(m.cmap[n.by]||[]).indexOf(n.cls)>=0; }
+var OWNER="martha";
+function newsWho(n){ if(!n.by||n.by==="gym") return {from:S.coaches[OWNER]?trainerName(OWNER):S.gym, to:"the whole gym"}; var t=tname(n.by); return {from:t, to:n.cls?t+"'s "+n.cls+" class":"all of "+t+"'s classes"}; }
+function sod(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);}
+function classDay(c){return DAYS.indexOf(String(c).split(" ")[0]);}
+function nextDate(c){var di=classDay(c), t=sod(S.today); if(di<0) return null; var ti=(t.getDay()+6)%7; return addDays(t,(di-ti+7)%7);}
+function weekStart(d){var t=sod(d); return addDays(t,-((t.getDay()+6)%7));}
+function sameWeek(a,b){return dkey(weekStart(a))===dkey(weekStart(b));}
+function spotDay(sp){return sp.date||sp.wk;}
+function spotWhen(sp){return sp.date?dlabel(sp.date):"this week";}
+function spotLive(sp){return sp.date?sp.date>=sod(S.today):sameWeek(sp.wk,S.today);}
+function tname(k){return S.coaches[k]?trainerName(k):"(trainer removed)";}
+function spotLabel(sp){return sp.cls+" with "+tname(sp.coach);}
+function nextMonthKey(k){var b=k.split("-").map(Number); return mkey(new Date(b[0],b[1],15,12));}
+function extrasFor(m,month){return (m.extras||[]).filter(function(e){return e.month===month;});}
+function dueAmt(m,month){var t=S.amount; extrasFor(m,month).forEach(function(e){t+=e.amt;}); return t;}
+function dueParts(m,month){var x=extrasFor(m,month); if(!x.length) return ""; var s=0; x.forEach(function(e){s+=e.amt;}); return "$"+S.amount+" + "+x.length+" extra class"+(x.length>1?"es":"")+" $"+s;}
+function notify(to,title,body,spot){S.notes.unshift({id:"q"+(sid++), to:to, title:title, body:body, spot:spot||null, when:new Date(S.today), read:false});}
+function spotById(id){return S.spots.filter(function(s){return s.id===id;})[0];}
+function pendingById(id){return S.pending.filter(function(p){return p.id===id;})[0];}
+function myRelease(m,k,c){return S.spots.filter(function(sp){return sp.by===m.id&&sp.coach===k&&sp.cls===c&&spotLive(sp);})[0];}
+function canSee(m,sp){
+  if(!m||!m.active||sp.taken||sp.by===m.id||!S.coaches[sp.coach]) return false;
+  if(S.spots.some(function(o){return o.taken===m.id&&o.coach===sp.coach&&o.cls===sp.cls&&spotDay(o)&&dkey(spotDay(o))===dkey(spotDay(sp));})) return false;
+  if(m.type==="Floater") return m.approved!==false&&coachesOf(m).indexOf(sp.coach)>=0;
+  return (m.cmap[sp.coach]||[]).indexOf(sp.cls)<0;
+}
+function openSpotsFor(m){return S.spots.filter(function(sp){return spotLive(sp)&&canSee(m,sp);}).sort(function(a,b){return spotDay(a)-spotDay(b);});}
+function myClasses(m){var out=[]; coachesOf(m).forEach(function(k){(m.cmap[k]||[]).forEach(function(c){out.push({k:k,c:c,date:nextDate(c)});});});
+  return out.sort(function(a,b){return (a.date?a.date.getTime():9e15)-(b.date?b.date.getTime():9e15);});}
+function releaseSpot(m,k,c,date){
+  var sp={id:"s"+(sid++), coach:k, cls:c, date:date, wk:sod(S.today), by:m.id, taken:null, kind:null, usedFor:null};
+  S.spots.push(sp); var n=0;
+  allMembers().forEach(function(x){ if(canSee(x,sp)&&x.spotAlerts!==false){ notify(x.id,"A spot opened: "+spotLabel(sp), spotWhen(sp)+". First one to tap gets it.", sp.id); n++; }});
+  notify("trainer:"+k, m.name+" can't make "+c+" ("+spotWhen(sp)+")", "Her spot went out to "+n+" ladies.", sp.id);
+  return {sp:sp,n:n};
+}
+function takeSpot(m,sp,kind){
+  sp.taken=m.id; sp.kind=kind; var d=spotDay(sp), price="free";
+  if(kind==="floater"){ S.visits.push({mid:m.id, cls:sp.cls, wk:weekOf(d), month:mkey(d)}); price="$"+S.floaterRate+" (floater)"; }
+  else if(kind==="extra"){ var bm=billingMonth(S.today), mon=owed(m.paid,bm)>0?bm:nextMonthKey(bm);
+    m.extras=m.extras||[]; m.extras.push({month:mon, amt:S.pickupRate, label:sp.cls+" · "+spotWhen(sp), spot:sp.id}); price="$"+S.pickupRate+" extra class, added to "+mlabel(mon); }
+  else price=kind==="makeup"?"free (make-up for the class she missed)":"free (switched from her regular class)";
+  var by=byId(sp.by);
+  if(by) notify(by.id,"Your spot was taken", first(m)+" is taking your "+sp.cls+" spot ("+spotWhen(sp)+").", sp.id);
+  notify("trainer:"+sp.coach, m.name+" is taking "+(by?first(by)+"'s":"the open")+" spot", spotLabel(sp)+", "+spotWhen(sp)+" · "+price+".", sp.id);
+  return price;
+}
+function makeupFor(m,sp){return S.spots.filter(function(r){return r.by===m.id&&!r.usedFor&&sameWeek(spotDay(r),spotDay(sp));})[0];}
+function doTake(m,sp){
+  if(!sp||sp.taken){ toast("Sorry, someone already took that spot."); renderApp(); return; }
+  if(m.type==="Floater"){ takeSpot(m,sp,"floater"); S.app.screen="taken"; S.app.spot=sp.id; renderApp(); return; }
+  var mu=makeupFor(m,sp);
+  if(mu){ mu.usedFor=sp.id; takeSpot(m,sp,"makeup"); S.app.screen="taken"; S.app.spot=sp.id; renderApp(); return; }
+  S.app.screen="takeask"; S.app.spot=sp.id; renderApp();
+}
+function mark(m,list){S.notes.forEach(function(n){if(n.to===m.id) n.read=true;});}
+function whoLabel(m){var dup=allMembers().filter(function(x){return x.active&&x.name===m.name;}).length>1; return m.name+(dup?" ("+trainersOf(m)+")":"")+(m.type==="Floater"?" · floater":"");}
+
+function renderApp(){
+  var L=allMembers().filter(function(m){return m.active;}).sort(sortByName);
+  var cur=S.app.id;
+  if(cur!=="new"&&!byId(cur)&&!pendingById(cur)&&S.app.screen!=="declined") S.app={id:L.length?L[0].id:"new", screen:"home", spot:null};
+  var h='<div class="twocol"><div class="stack appadmin">';
+  // news
+  var tks=Object.keys(S.coaches);
+  if(S.newsBy===null||!S.coaches[S.newsBy]) S.newsBy=(S.coach!=="all"&&S.coaches[S.coach])?S.coach:(S.coaches[OWNER]?OWNER:tks[0]);
+  var nb=S.newsBy, isOwner=nb===OWNER;
+  if(S.newsCls===null||(S.newsCls==="__gym"&&!isOwner)||(S.newsCls!==""&&S.newsCls!=="__gym"&&S.coaches[nb].classes.indexOf(S.newsCls)<0)) S.newsCls=isOwner?"__gym":"";
+  var nTo='<label for="newsCls">Send to</label><select id="newsCls">'+(isOwner?'<option value="__gym"'+(S.newsCls==="__gym"?' selected':'')+'>The whole gym</option>':'')+
+    '<option value=""'+(S.newsCls===""?' selected':'')+'>All of '+esc(trainerName(nb))+'\'s classes</option>'+S.coaches[nb].classes.map(function(c){return '<option'+(c===S.newsCls?' selected':'')+'>'+esc(c)+'</option>';}).join("")+'</select>';
+  h+='<div class="panel"><h2>Post an announcement</h2><p class="small muted" style="margin:4px 0 0">Only '+esc(S.coaches[OWNER]?trainerName(OWNER):"the owner")+' can post to the whole gym. Other trainers can post to their own classes. Only those ladies get the notification.</p>'+
+    '<label for="newsBy">From</label><select id="newsBy">'+tks.map(function(k){return '<option value="'+k+'"'+(nb===k?' selected':'')+'>'+esc(trainerName(k))+'</option>';}).join("")+'</select>'+nTo+
+    '<textarea id="newsText" rows="3" placeholder="'+(S.newsCls==="__gym"?'Like: Closed Thanksgiving Day. Enjoy your family!':'Like: No class next Tuesday, I\'m out of town.')+'"></textarea><div class="err" id="newsErr"></div>'+
+    '<div class="row" style="margin-top:8px"><button class="btn-primary" data-act="newspost">Post</button></div>';
+  if(S.news.length) h+='<div class="stack" style="margin-top:12px">'+S.news.map(function(n){var w=newsWho(n); return '<div class="aitem"><div class="grow"><div>'+esc(n.text)+'</div><div class="small muted">From '+esc(w.from)+' to '+esc(w.to)+' · '+dlabel(n.when)+'</div></div><button class="btn-ghost btn-danger" data-act="newsdel" data-id="'+n.id+'">Remove</button></div>';}).join("")+'</div>';
+  h+='</div>';
+  // approvals
+  h+='<div class="panel"><h2>Waiting for Martha\'s OK'+(S.pending.length?' ('+S.pending.length+')':'')+'</h2>';
+  if(!S.pending.length) h+='<p class="small muted" style="margin:4px 0 0">New ladies who sign up in the app show up here. Try it: in the phone, pick <b>Someone new</b>.</p>';
+  else S.pending.forEach(function(p){h+='<div class="aitem" style="margin-top:8px"><div class="grow"><b>'+esc(p.name)+'</b><div class="small muted">'+[esc(p.phone),esc(p.email)].filter(Boolean).join(" · ")+' · wants to be a floater</div></div>'+
+    '<button class="btn-primary" data-act="apopen" data-id="'+p.id+'">Approve</button><button class="btn-ghost btn-danger" data-act="apno" data-id="'+p.id+'">Decline</button></div>';});
+  h+='</div>';
+  // open spots
+  var live=S.spots.filter(spotLive).sort(function(a,b){return spotDay(a)-spotDay(b);});
+  h+='<div class="panel"><h2>Open spots</h2>';
+  if(!live.length) h+='<p class="small muted" style="margin:4px 0 0">None right now. When a lady taps <b>I can\'t make it</b>, her spot shows here and goes out to every member and floater.</p>';
+  live.forEach(function(sp){var by=byId(sp.by), tk=sp.taken?byId(sp.taken):null;
+    var kind=sp.kind==="floater"?"floater · $"+S.floaterRate:sp.kind==="extra"?"extra class · $"+S.pickupRate:sp.kind==="makeup"?"make-up · free":sp.kind==="switch"?"switched · free":"";
+    h+='<div class="aitem" style="margin-top:8px"><div class="grow"><b>'+esc(spotLabel(sp))+'</b> <span class="small muted">· '+spotWhen(sp)+'</span><div class="small muted">'+esc(by?by.name:"A lady")+' can\'t make it</div></div>'+
+      (tk?'<span class="badge s-Paid">'+esc(first(tk))+' took it · '+kind+'</span>':'<span class="badge s-Due">Open</span>')+'</div>';});
+  h+='</div>';
+  // trainer notifications
+  var tn=S.notes.filter(function(n){return /^(trainer:|owner)/.test(n.to);});
+  h+='<div class="panel"><h2>Notifications to Martha &amp; trainers</h2>';
+  if(!tn.length) h+='<p class="small muted" style="margin:4px 0 0">Trainers get one when a lady in their class can\'t come or someone takes a spot. Martha gets one for each new sign-up.</p>';
+  else h+='<div class="stack" style="margin-top:8px">'+tn.slice(0,20).map(function(n){var who=n.to==="owner"?"Martha":tname(n.to.split(":")[1]); return '<div class="aitem"><div class="grow"><b>'+esc(n.title)+'</b><div class="small">'+esc(n.body)+'</div><div class="small muted">To '+esc(who)+' · '+dlabel(n.when)+'</div></div></div>';}).join("")+'</div>';
+  h+='</div><div class="note">Taking an open spot: <b>floaters $'+S.floaterRate+'</b>. <b>Members</b>: free if it\'s instead of their regular class that week, <b>$'+S.pickupRate+'</b> if it\'s an extra class. Prices can be changed under Reminders → Schedule & settings.</div></div>';
+  h+=linksPanel();
+  $("tab-app").innerHTML=h;
+  $("newsBy").addEventListener("change",function(e){var keep=$("newsText").value; S.newsBy=e.target.value; S.newsCls=null; renderApp(); $("newsText").value=keep;});
+  $("newsCls").addEventListener("change",function(e){var keep=$("newsText").value; S.newsCls=e.target.value; renderApp(); $("newsText").value=keep;});
+  wireLinks();
+}
+function appScreen(){
+  var id=S.app.id, sc=S.app.screen;
+  if(sc==="declined") return '<h3>Thanks for your interest</h3><p style="margin:0">We don\'t have room right now. We\'ll reach out if a spot opens up.</p>';
+  if(id==="new"){
+    return '<h3>Join '+esc(S.gym)+'</h3><p style="margin:0">Want to hop into classes when there\'s room? Sign up, and Martha will OK you as a floater ($'+S.floaterRate+' a class).</p>'+
+      '<label for="suName">Your name</label><input id="suName" autocomplete="off" placeholder="First and last name">'+
+      '<label for="suPhone">Cell phone</label><input id="suPhone" type="tel" placeholder="717-555-1234">'+
+      '<label for="suEmail">Email</label><input id="suEmail" type="email" placeholder="name@example.com">'+
+      '<div class="err" id="suErr"></div><button class="pbtn venmo" style="background:var(--accent)" data-act="susave">Sign up</button>';
+  }
+  var p=pendingById(id);
+  if(p) return '<h3>Thanks, '+esc(p.name.split(" ")[0])+'!</h3><p style="margin:0">Martha will look at your sign-up soon. You\'ll get a notification when you\'re approved, and then you can grab open spots.</p><div class="note">Waiting for approval</div>';
+  var m=byId(id); if(!m) return '<p>This lady isn\'t on the list anymore.</p>';
+  var f=esc(first(m));
+  if(sc==="takeask"){
+    var sp=spotById(S.app.spot); if(!sp||sp.taken){S.app.screen="home"; return appScreen();}
+    return '<h3>'+esc(spotLabel(sp))+'</h3><p style="margin:0">'+spotWhen(sp)+'</p><p style="margin:0"><b>Is this instead of your regular class this week?</b></p>'+
+      '<button class="pbtn venmo" style="background:var(--paid)" data-act="ap-switch">Yes, I\'m switching (free)</button>'+
+      '<button class="pbtn gray" data-act="ap-extra">No, it\'s an extra class ($'+S.pickupRate+')</button>'+
+      '<p class="small muted" style="margin:0">If you switch, your regular spot opens up for someone else.</p><button class="plink" data-act="ap-home">Cancel</button>';
+  }
+  if(sc==="pickswitch"){
+    var sp2=spotById(S.app.spot), mine=myClasses(m).filter(function(x){return !myRelease(m,x.k,x.c);});
+    return '<h3>Which class are you giving up?</h3><p style="margin:0">Your spot opens up for someone else.</p>'+
+      mine.map(function(x){return '<button class="pbtn gray" data-act="ap-switchgo" data-k="'+x.k+'" data-v="'+esc(x.c)+'">'+esc(x.c)+' with '+esc(tname(x.k))+(x.date?' · '+dlabel(x.date):'')+'</button>';}).join("")+
+      '<button class="plink" data-act="ap-home">Cancel</button>';
+  }
+  if(sc==="taken"){
+    var sp3=spotById(S.app.spot), k3=sp3?sp3.kind:"";
+    var msg=k3==="floater"?'It\'s $'+S.floaterRate+', added to what you owe for the month.':k3==="extra"?'$'+S.pickupRate+' is added to your next bill.':k3==="makeup"?'It\'s free. It counts as your make-up for the class you missed.':'It\'s free, and your regular spot went out to everyone else.';
+    return '<h3>You\'re in! 🎉</h3><p style="margin:0">See you at <b>'+esc(sp3?spotLabel(sp3):"class")+'</b>'+(sp3?', '+spotWhen(sp3):'')+'.</p><p style="margin:0">'+msg+'</p><button class="pbtn gray" data-act="ap-home">Back</button>';
+  }
+  if(sc==="venmo"){
+    var bm0=billingMonth(S.today);
+    return '<h3>Thanks, '+f+'!</h3><div class="venmo-mock"><div class="small muted">Venmo app opens</div><div>Pay <b>@'+esc(S.venmo)+'</b></div><div class="amt">$'+(S.app.amt||S.amount)+'</div><div class="small">Note: '+esc(S.gym)+' dues - '+mlabel(S.app.month||bm0)+'</div></div><button class="pbtn gray" data-act="ap-home">Back</button>';
+  }
+  // home
+  var h='';
+  var unread=S.notes.filter(function(n){return n.to===m.id&&!n.read;});
+  unread.slice(0,3).forEach(function(n){var sp=n.spot?spotById(n.spot):null, can=sp&&spotLive(sp)&&canSee(m,sp);
+    h+='<div class="notif"><div class="nhead"><span>'+esc(S.gym).toUpperCase()+'</span><span>now</span></div><div class="nt">'+esc(n.title)+'</div><div class="nb">'+esc(n.body)+'</div>'+
+      (sp&&n.title.indexOf("A spot opened")===0?(can?'<button class="nbtn" data-act="ap-take" data-id="'+sp.id+'">I\'ll take it</button>':'<div class="small muted">Spot taken</div>'):'')+'</div>';});
+  if(unread.length) h+='<button class="plink" data-act="ap-clear">Clear notifications'+(unread.length>3?' ('+unread.length+')':'')+'</button>';
+  h+='<h3 style="margin-top:4px">Hi '+f+'!</h3>';
+  // classes
+  if(m.type!=="Floater"){
+    h+='<div class="hlbl">Your classes</div>';
+    myClasses(m).forEach(function(x){var r=myRelease(m,x.k,x.c), tk=r&&r.taken?byId(r.taken):null;
+      h+='<div class="acls"><div class="grow"><b>'+esc(x.c)+'</b> <span class="small muted">with '+esc(tname(x.k))+'</span><div class="small muted">'+(x.date?dlabel(x.date):'This week')+(r?(tk?' · '+esc(first(tk))+' took your spot':' · your spot is open'):'')+'</div></div>'+
+        (r?((r.taken||r.usedFor)?'':'<button class="sbtn" data-act="ap-undo" data-id="'+r.id+'">I can come after all</button>'):'<button class="sbtn" data-act="ap-cant" data-k="'+x.k+'" data-v="'+esc(x.c)+'">I can\'t make it</button>')+'</div>';});
+  }
+  var took=S.spots.filter(function(sp){return sp.taken===m.id&&spotLive(sp);});
+  if(took.length){h+='<div class="hlbl">You\'re coming to</div>'+took.map(function(sp){return '<div class="acls"><div class="grow"><b>'+esc(sp.cls)+'</b> <span class="small muted">with '+esc(tname(sp.coach))+'</span><div class="small muted">'+spotWhen(sp)+' · '+(sp.kind==="floater"?'$'+S.floaterRate:sp.kind==="extra"?'extra class $'+S.pickupRate:'free')+'</div></div></div>';}).join("");}
+  // open spots
+  var os=openSpotsFor(m);
+  h+='<div class="hlbl">Open spots</div>';
+  if(m.type==="Floater"&&m.approved===false) h+='<div class="small muted">Waiting for Martha\'s OK.</div>';
+  else if(!os.length) h+='<div class="small muted">No open spots right now. You\'ll get a notification when one opens.</div>';
+  else os.forEach(function(sp){h+='<div class="acls"><div class="grow"><b>'+esc(sp.cls)+'</b> <span class="small muted">with '+esc(tname(sp.coach))+'</span><div class="small muted">'+spotWhen(sp)+'</div></div><button class="sbtn go" data-act="ap-take" data-id="'+sp.id+'">I\'ll take it</button></div>';});
+  // news
+  var myNews=S.news.filter(function(n){return newsFor(m,n);});
+  if(myNews.length){h+='<div class="hlbl">News</div>'+myNews.slice(0,3).map(function(n){var w=newsWho(n); return '<div class="newsitem">'+esc(n.text)+'<div class="small muted">'+esc(w.from)+' · '+dlabel(n.when)+'</div></div>';}).join("");}
+  // dues
+  h+='<div class="hlbl">Your dues</div>';
+  if(m.type==="Floater"){var nv=visitsOf(m.id).length; h+='<div>'+nv+' class'+(nv===1?'':'es')+' in '+MONTHS[S.today.getMonth()]+' × $'+S.floaterRate+' = <b>$'+(nv*S.floaterRate)+'</b></div>'+(nv?'<button class="pbtn venmo" data-act="ap-venmo">Pay $'+(nv*S.floaterRate)+' with Venmo</button>':'');}
+  else{var bm=billingMonth(S.today), st=status(m);
+    if(st==="New") h+='<div>Your first $'+S.amount+' is due for '+mlabel(m.starts)+'.</div>';
+    else if(owed(m.paid,bm)<=0){var nx=extrasFor(m,nextMonthKey(bm)); h+='<div>Paid for '+mlabel(bm)+'. Thank you!</div>'+(nx.length?'<div class="small muted">'+nx.length+' extra class'+(nx.length>1?'es':'')+' ($'+(nx.length*S.pickupRate)+') will be added to '+mlabel(nextMonthKey(bm))+'.</div>':'');}
+    else h+='<div>'+mlabel(bm)+': <b>$'+dueAmt(m,bm)+'</b>'+(dueParts(m,bm)?' <span class="small muted">('+dueParts(m,bm)+')</span>':'')+'</div><button class="pbtn venmo" data-act="ap-venmo">Pay $'+dueAmt(m,bm)+' with Venmo</button>';}
+  // alerts toggle
+  h+='<div class="hlbl">Settings</div><button class="sbtn" style="justify-self:start" data-act="ap-alerts">Open-spot alerts: <b>'+(m.spotAlerts===false?'Off':'On')+'</b></button>'+
+    '<div class="small muted">'+(m.spotAlerts===false?'You still get gym news and payment reminders.':'Turn off if you don\'t want a notification each time a spot opens.')+'</div>';
+  return h;
+}
+
+function drawApr(){$("apCoach").innerHTML=Object.keys(S.coaches).map(function(k){return '<button data-act="apcoach" data-v="'+k+'" aria-pressed="'+(S.apr.coaches.indexOf(k)>=0)+'">'+esc(trainerName(k))+'</button>';}).join("");}
+function modal(html){$("modalRoot").innerHTML='<div class="modal" data-act="close-modal-bg"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';}
+function closeModal(){$("modalRoot").innerHTML="";}
+var form={classes:[],type:"Monthly"};
+function openForm(id,defType){
+  var m=id?byId(id):null, cm={};
+  if(m) Object.keys(m.cmap).forEach(function(k){cm[k]=m.cmap[k].slice();});
+  var firstK=Object.keys(S.coaches)[0];
+  form={id:id||"", type:m?m.type:(defType||"Monthly"), coaches:m?coachesOf(m):[S.coach==="all"?firstK:S.coach], cmap:cm};
+  modal('<h2>'+(m?'Edit '+esc(m.name):'Add a lady')+'</h2>'+
+    '<label for="fName">Full name</label><input id="fName" value="'+esc(m?m.name:"")+'" autocomplete="off" placeholder="First and last name">'+
+    '<label for="fPhone">Cell phone</label><input id="fPhone" type="tel" placeholder="717-555-1234" value="'+esc(m?m.phone:"")+'">'+
+    '<label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="name@example.com" value="'+esc(m?m.email:"")+'">'+
+    '<label>Trainers (pick every trainer she works out with)</label><div class="pick" id="fCoach"></div>'+
+    '<label>Member type</label><div class="pick" id="fType"></div>'+
+    '<div id="fClassWrap"><label>Classes (pick as many as she comes to)</label><div id="fClasses"></div></div>'+
+    '<div class="err" id="fErr"></div><div class="row"><button class="btn-ghost grow" data-act="close-modal">Cancel</button><button class="btn-primary grow" data-act="save">Save</button></div>');
+  drawFormPicks();
+  setTimeout(function(){var n=$("fName"); if(n) n.focus();},30);
+}
+function drawFormPicks(){
+  $("fCoach").innerHTML=Object.keys(S.coaches).map(function(k){return '<button data-act="fcoach" data-v="'+k+'" aria-pressed="'+(form.coaches.indexOf(k)>=0)+'">'+esc(trainerName(k))+'</button>';}).join("");
+  $("fType").innerHTML=["Monthly","Floater"].map(function(t){return '<button data-act="ftype" data-v="'+t+'" aria-pressed="'+(form.type===t)+'">'+(t==="Monthly"?"Monthly · $"+S.amount:"Floater · $"+S.floaterRate+"/session")+'</button>';}).join("");
+  $("fClasses").innerHTML=form.coaches.length?form.coaches.map(function(k){
+    var picked=form.cmap[k]||[], list=S.coaches[k].classes;
+    return '<div class="fgrp"><div class="fgrpname">'+esc(trainerName(k))+'</div><div class="pick">'+
+      (list.length?list.map(function(c){return '<button data-act="fclass" data-k="'+k+'" data-v="'+esc(c)+'" aria-pressed="'+(picked.indexOf(c)>=0)+'">'+esc(c)+'</button>';}).join(""):'<span class="small muted">No class times for this trainer yet</span>')+
+      '</div></div>';}).join(""):'<span class="small muted">Pick her trainer first.</span>';
+  $("fClassWrap").hidden=form.type==="Floater";
+}
+var nc={k:null};
+function ladiesIn(k,c){return S.coaches[k].members.filter(function(m){return m.active&&(m.cmap[k]||[]).indexOf(c)>=0;});}
+function refreshClasses(){
+  if(S.coach==="all") CLASSES=allClasses(); else if(S.coaches[S.coach]) CLASSES=S.coaches[S.coach].classes;
+  if(CLASSES.indexOf(S.cls)<0) S.cls=CLASSES[0];
+  if(SHEETCLS!=="Floaters"&&SHEETCLS!=="All"&&CLASSES.indexOf(SHEETCLS)<0) SHEETCLS=CLASSES[0]||"All";
+  if(TV.on&&CLASSES.indexOf(TV.cls)<0) TV.cls=CLASSES[0];
+}
+function nameUsedElsewhere(k,c){return Object.keys(S.coaches).some(function(o){return o!==k&&S.coaches[o].classes.indexOf(c)>=0;});}
+function renameClass(k,old,nw){
+  var list=S.coaches[k].classes; list[list.indexOf(old)]=nw; list.sort(function(a,b){return classSortKey(a)-classSortKey(b);});
+  S.coaches[k].members.forEach(function(m){var cm=m.cmap[k]||[], i=cm.indexOf(old); if(i>=0) cm[i]=nw;});
+  if(!nameUsedElsewhere(k,old)){
+    S.visits.forEach(function(v){if(v.cls===old) v.cls=nw;});
+    Object.keys(S.att).forEach(function(key){var p=key.split("|"); if(p[1]===old){p[1]=nw; S.att[p.join("|")]=S.att[key]; delete S.att[key];}});
+  }
+  (S.spots||[]).forEach(function(sp){if(sp.coach===k&&sp.cls===old) sp.cls=nw;});
+  if(S.cls===old) S.cls=nw; if(SHEETCLS===old) SHEETCLS=nw; if(TV.cls===old) TV.cls=nw;
+  refreshClasses();
+}
+function deleteClass(k,c,moveTo){
+  var list=S.coaches[k].classes; list.splice(list.indexOf(c),1); var gone=0;
+  S.coaches[k].members.slice().forEach(function(m){var cm=m.cmap[k]||[], i=cm.indexOf(c); if(i<0) return; cm.splice(i,1);
+    if(moveTo){ if(cm.indexOf(moveTo)<0) cm.push(moveTo); cm.sort(function(a,b){return list.indexOf(a)-list.indexOf(b);}); }
+    else if(!cm.length&&m.type==="Monthly"){ var arr=S.coaches[k].members; arr.splice(arr.indexOf(m),1); delete m.cmap[k]; gone++; if(!coachesOf(m).length) purgeMember(m); }
+  });
+  if(S.spots) S.spots=S.spots.filter(function(sp){return !(sp.coach===k&&sp.cls===c&&!sp.taken);});
+  refreshClasses(); return gone;
+}
+function openAddClass(){
+  nc={k:S.coach==="all"?null:S.coach, ren:null, del:null};
+  modal('<h2>Class times</h2>'+
+    '<label>Whose classes</label><div class="pick" id="cCoach"></div>'+
+    '<div id="cList" class="clist"></div>'+
+    '<div id="cAdd"><label for="cTime">Add a class time</label><div class="row" style="flex-wrap:nowrap"><input id="cTime" class="grow" autocomplete="off" placeholder="Like Tues 6:00 PM"><button class="btn-primary" data-act="csave">Add</button></div></div>'+
+    '<div class="err" id="cErr"></div><div class="row"><button class="btn-ghost grow" data-act="close-modal">Done</button></div>');
+  drawNC(); setTimeout(function(){var n=$("cTime"); if(n&&nc.k) n.focus();},30);
+}
+function drawNC(){
+  $("cCoach").innerHTML=Object.keys(S.coaches).map(function(k){return '<button data-act="ccoach" data-v="'+k+'" aria-pressed="'+(nc.k===k)+'">'+esc(trainerName(k))+'</button>';}).join("");
+  $("cAdd").hidden=!nc.k;
+  if(!nc.k){$("cList").innerHTML='<p class="small muted" style="margin:10px 0 0">Pick a trainer to see and change her class times.</p>'; return;}
+  var k=nc.k, list=S.coaches[k].classes;
+  var h=list.length?'':'<p class="small muted" style="margin:10px 0 0">'+esc(trainerName(k))+' has no class times yet.</p>';
+  list.forEach(function(c,i){
+    var n=ladiesIn(k,c).length;
+    if(nc.ren===i){
+      h+='<div class="citem"><input id="cRen" class="grow" value="'+esc(c)+'" aria-label="New name for '+esc(c)+'"><button class="btn-primary" data-act="crensave" data-i="'+i+'">Save</button><button class="btn-ghost" data-act="cundo">Cancel</button></div>';
+    } else if(nc.del===i){
+      var others=list.filter(function(x){return x!==c;});
+      h+='<div class="citem cdel"><div style="width:100%"><b>Delete '+esc(c)+'?</b> ';
+      if(n){ h+=n+' '+(n===1?'lady is':'ladies are')+' in it.'+(others.length?' Move '+(n===1?'her':'them')+' to:':'')+'</div>'+
+          (others.length?'<div class="pick">'+others.map(function(o){return '<button data-act="cdelgo" data-i="'+i+'" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>':'')+
+          '<div class="row"><button class="btn-ghost btn-danger" data-act="cdelgo" data-i="'+i+'" data-v="">'+(others.length?'Don\'t move them, take them off '+esc(trainerName(k))+'\'s list':'Take them off '+esc(trainerName(k))+'\'s list')+'</button><button class="btn-ghost" data-act="cundo">Cancel</button></div>'; }
+      else h+='No ladies are in it.</div><div class="row"><button class="btn-ghost btn-danger" data-act="cdelgo" data-i="'+i+'" data-v="">Delete class</button><button class="btn-ghost" data-act="cundo">Cancel</button></div>';
+      h+='</div>';
+    } else {
+      h+='<div class="citem"><span class="grow"><b>'+esc(c)+'</b> <span class="small muted">· '+n+' '+(n===1?'lady':'ladies')+'</span></span>'+
+        '<button class="btn-ghost" data-act="cren" data-i="'+i+'">Rename</button><button class="btn-ghost btn-danger" data-act="cdel" data-i="'+i+'">Delete</button></div>';
+    }
+  });
+  $("cList").innerHTML=h;
+  if(nc.ren!==null) setTimeout(function(){var r=$("cRen"); if(r){r.focus(); r.select();}},20);
+}
+// ---------- edit / delete a trainer ----------
+var et={k:null, del:false};
+function openEditTrainer(){
+  et={k:S.coach, del:false}; var k=et.k;
+  modal('<h2>Edit '+esc(S.coaches[k].label)+'</h2>'+
+    '<label for="eName">Trainer\'s name</label><div class="row" style="flex-wrap:nowrap"><input id="eName" class="grow" autocomplete="off" value="'+esc(trainerName(k))+'"><button class="btn-primary" data-act="esave">Save name</button></div>'+
+    '<div id="eDel" style="margin-top:18px"></div><div class="err" id="eErr"></div>'+
+    '<div class="row"><button class="btn-ghost grow" data-act="close-modal">Done</button></div>');
+  drawET();
+}
+function drawET(){
+  var k=et.k, mem=S.coaches[k].members.filter(function(m){return m.active;});
+  var only=mem.filter(function(m){return coachesOf(m).length===1;}).length, shared=mem.length-only;
+  if(!et.del){ $("eDel").innerHTML='<button class="btn-ghost btn-danger" data-act="edel">Delete this trainer</button>'; return; }
+  $("eDel").innerHTML='<div class="citem cdel"><div style="width:100%"><b>Delete '+esc(S.coaches[k].label)+'?</b> Her class times go too. '+
+    (only?only+' '+(only===1?'lady who only trains':'ladies who only train')+' with her will be deleted, along with their PRs. ':'')+
+    (shared?shared+' '+(shared===1?'lady who also trains':'ladies who also train')+' with someone else will stay with them.':'')+
+    (!mem.length?'She has no ladies.':'')+'</div><div class="row"><button class="btn-ghost btn-danger" data-act="edelgo">Yes, delete trainer</button><button class="btn-ghost" data-act="eundo">Cancel</button></div></div>';
+}
+var nt={classes:[]};
+function openAddTrainer(){
+  nt={classes:[]};
+  modal('<h2>Add a trainer</h2>'+
+    '<label for="tName">Trainer\'s name</label><input id="tName" autocomplete="off" placeholder="Like Jessica">'+
+    '<label for="tClass">Her class times</label><div class="row" style="flex-wrap:nowrap"><input id="tClass" class="grow" autocomplete="off" placeholder="Like Tues 6:00 PM"><button class="btn-ghost" data-act="tclassadd">Add</button></div>'+
+    '<div class="pick" id="tClasses" style="margin-top:8px"></div>'+
+    '<p class="small muted" style="margin:10px 0 0">She gets her own button at the top. Then add her ladies with + Add a lady.</p>'+
+    '<div class="err" id="tErr"></div><div class="row"><button class="btn-ghost grow" data-act="close-modal">Cancel</button><button class="btn-primary grow" data-act="tsave">Add trainer</button></div>');
+  drawNT(); setTimeout(function(){var n=$("tName"); if(n) n.focus();},30);
+}
+function drawNT(){$("tClasses").innerHTML=nt.classes.length?nt.classes.map(function(c,i){return '<button data-act="tclassdel" data-v="'+i+'" aria-label="Remove '+esc(c)+'">'+esc(c)+' ✕</button>';}).join(""):'<span class="small muted">No class times added yet</span>';}
+function addNTClass(){var inp=$("tClass"), v=inp.value.trim().replace(/\s+/g," "); if(!v) return;
+  if(nt.classes.map(function(x){return x.toLowerCase();}).indexOf(v.toLowerCase())<0){nt.classes.push(v); nt.classes.sort(function(a,b){return classSortKey(a)-classSortKey(b);});}
+  inp.value=""; $("tErr").textContent=""; drawNT(); inp.focus();}
+function confirmBox(text,yes,act,id){modal('<h2>Are you sure?</h2><p>'+text+'</p><div class="row"><button class="btn-ghost grow" data-act="close-modal">Cancel</button><button class="btn-primary grow" data-act="'+act+'" data-id="'+id+'">'+yes+'</button></div>');}
+var tt; function toast(t){$("toastRoot").innerHTML='<div class="toast" role="status">'+esc(t)+'</div>'; clearTimeout(tt); tt=setTimeout(function(){$("toastRoot").innerHTML="";},3200);}
+
+function setDay(d){
+  if(d>S.today){for(var x=addDays(S.today,1);x<=d;x=addDays(x,1)) runDay(x);}
+  if(d.getMonth()!==S.today.getMonth()){S.pickups={};}
+  S.today=d; S.week=weekOf(d); S.her.screen="page"; S.her.month=null; render();
+}
+function herVenmo(){
+  var m=byId(S.her.id); if(!m) return;
+  var mon=S.her.month||billingMonth(S.today);
+  if(owed(m.paid,mon)>0){m.paid=mon; m.how="Venmo"; alertOwner(m.name+" paid with Venmo ($"+dueAmt(m,mon)+")","Marked paid for "+mlabel(mon)+". No more reminders until next month.");}
+  S.her.screen="venmo"; renderHer();
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]"); if(!t) return;
+  var a=t.dataset.act, id=t.dataset.id, m=id?byId(id):null;
+  switch(a){
+    case "close-modal-bg": if(e.target===t) closeModal(); return;
+    case "close-modal": closeModal(); S.addVisitAfterSave=false; return;
+    case "filter": S.filter=t.dataset.v; renderMembers(); return;
+    case "view": S.view=t.dataset.v; renderMembers(); return;
+    case "more": S.open[id]=!S.open[id]; renderMembers(); return;
+    case "add": openForm(); return;
+    case "sheetcls": SHEETCLS=t.dataset.v; renderSheet(); return;
+    case "coach": setCoach(t.dataset.v); window.scrollTo(0,0); toast("Showing "+coachLabel()); return;
+    case "sheetopen": SHEETOPEN[id]=!SHEETOPEN[id]; renderSheet(); return;
+    case "tvon": var tc=tvClasses(); TV.on=true; TV.cls=(CLASSES.indexOf(SHEETCLS)>=0)?SHEETCLS:(tc[0]||CLASSES[0]); renderTV();
+      try{var fe=document.documentElement; if(fe.requestFullscreen) fe.requestFullscreen().catch(function(){});}catch(_){} return;
+    case "tvoff": TV.on=false; renderTV(); try{if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(function(){});}catch(_){} return;
+    case "tvedit": TV.edit=!TV.edit; renderTV(); if(!TV.edit) toast("Changes saved"); return;
+    case "tvpaidtog": var ts=status(m), tb=billingMonth(S.today).split("-").map(Number);
+      if(ts==="Paid"||ts==="New"){m.paid=mkey(new Date(tb[0],tb[1]-2,15,12)); m.how=""; m.starts=null;} else {m.paid=billingMonth(S.today); m.how=m.how||"Marked on TV"; m.starts=null;}
+      renderTV(); toast(m.name+(status(m)==="Paid"?" marked paid":" marked not paid")); return;
+    case "tvprev": case "tvnext": var tl=tvClasses(); if(!tl.length) return; var ti=tl.indexOf(TV.cls); ti=(ti+(a==="tvnext"?1:-1)+tl.length)%tl.length; TV.cls=tl[ti]; renderTV(); return;
+    case "addtrainer": openAddTrainer(); return;
+    case "remtab": S.tab=t.dataset.v; S.remTab=t.dataset.v; render(); return;
+    case "addclass": openAddClass(); return;
+    case "ccoach": nc.k=t.dataset.v; nc.ren=null; nc.del=null; $("cErr").textContent=""; drawNC(); return;
+    case "cren": nc.ren=Number(t.dataset.i); nc.del=null; $("cErr").textContent=""; drawNC(); return;
+    case "cdel": nc.del=Number(t.dataset.i); nc.ren=null; $("cErr").textContent=""; drawNC(); return;
+    case "cundo": nc.ren=null; nc.del=null; $("cErr").textContent=""; drawNC(); return;
+    case "crensave":
+      var ol=S.coaches[nc.k].classes[Number(t.dataset.i)], nw=$("cRen").value.trim().replace(/\s+/g," ");
+      if(!nw){$("cErr").textContent="Put in the new day and time."; return;}
+      if(nw!==ol&&S.coaches[nc.k].classes.some(function(x){return x.toLowerCase()===nw.toLowerCase()&&x!==ol;})){$("cErr").textContent=trainerName(nc.k)+" already has "+nw+"."; return;}
+      if(nw!==ol) renameClass(nc.k,ol,nw); nc.ren=null; $("cErr").textContent=""; drawNC(); render(); toast(nw===ol?"No change":ol+" is now "+nw); return;
+    case "cdelgo":
+      var dc=S.coaches[nc.k].classes[Number(t.dataset.i)], mv=t.dataset.v||null, gone=deleteClass(nc.k,dc,mv);
+      nc.del=null; drawNC(); render(); toast(dc+" deleted"+(mv?", ladies moved to "+mv:gone?", "+gone+" "+(gone===1?"lady":"ladies")+" taken off "+trainerName(nc.k)+"'s list":"")); return;
+    case "edittrainer": openEditTrainer(); return;
+    case "deltrainer": openEditTrainer(); et.del=true; drawET(); return;
+    case "edel": et.del=true; drawET(); return;
+    case "eundo": et.del=false; drawET(); return;
+    case "esave":
+      var en=$("eName").value.trim().replace(/\s+/g," ");
+      if(!en){$("eErr").textContent="Put in the trainer's name."; return;}
+      if(Object.keys(S.coaches).some(function(k){return k!==et.k&&trainerName(k).toLowerCase()===en.toLowerCase();})){$("eErr").textContent="There's already a trainer named "+en+"."; return;}
+      var suf=(S.coaches[et.k].label.match(/'s (groups?)$/)||[0,"group"])[1]; S.coaches[et.k].label=en+"'s "+suf; $("eErr").textContent="";
+      closeModal(); render(); if(TV.on) renderTV(); toast("Renamed to "+S.coaches[et.k].label); return;
+    case "edelgo":
+      if(Object.keys(S.coaches).length<2){$("eErr").textContent="You need at least one trainer."; return;}
+      var dk=et.k, dl=S.coaches[dk].label, dn=0;
+      S.coaches[dk].members.slice().forEach(function(m){delete m.cmap[dk];});
+      var dmem=S.coaches[dk].members.slice(); delete S.coaches[dk];
+      dmem.forEach(function(m){if(!coachesOf(m).length&&m.active){purgeMember(m); dn++;}});
+      closeModal(); S.coach=null; setCoach("all"); toast(dl+" deleted"+(dn?", "+dn+" "+(dn===1?"lady":"ladies")+" deleted":"")); return;
+    case "csave":
+      var ct=$("cTime").value.trim().replace(/\s+/g," ");
+      if(!nc.k){$("cErr").textContent="Pick whose class it is."; return;}
+      if(!ct){$("cErr").textContent="Put in the day and time, like Tues 6:00 PM."; return;}
+      var cl2=S.coaches[nc.k].classes;
+      if(cl2.some(function(x){return x.toLowerCase()===ct.toLowerCase();})){$("cErr").textContent=trainerName(nc.k)+" already has "+ct+"."; return;}
+      cl2.push(ct); cl2.sort(function(a,b){return classSortKey(a)-classSortKey(b);});
+      if(S.coach==="all") CLASSES=allClasses(); else if(S.coach===nc.k) CLASSES=S.coaches[nc.k].classes;
+      if(S.coach===nc.k||S.coach==="all"){S.cls=ct; SHEETCLS=ct;}
+      $("cTime").value=""; $("cErr").textContent=""; nc.ren=null; nc.del=null; drawNC(); render(); $("cTime").focus(); toast(ct+" added to "+trainerName(nc.k)+"'s classes"); return;
+    case "tclassadd": addNTClass(); return;
+    case "tclassdel": nt.classes.splice(Number(t.dataset.v),1); drawNT(); return;
+    case "tsave":
+      var tn=$("tName").value.trim().replace(/\s+/g," "); if($("tClass").value.trim()) addNTClass();
+      if(!tn){$("tErr").textContent="Put in the trainer's name."; return;}
+      if(Object.keys(S.coaches).some(function(k){return trainerName(k).toLowerCase()===tn.toLowerCase();})){$("tErr").textContent="There's already a trainer named "+tn+"."; return;}
+      if(!nt.classes.length){$("tErr").textContent="Add at least one class time, like Tues 6:00 PM."; return;}
+      var tk="t"+Date.now(); S.coaches[tk]={label:tn+"'s group", classes:nt.classes.slice(), members:[]};
+      closeModal(); setCoach(tk); toast(tn+" added. Tap + Add a lady to put in her ladies."); return;
+    case "addfloater": openForm(null,"Floater"); return;
+    case "join": openJoin(id); return;
+    case "jcoach": var jk=t.dataset.v, jx=join.coaches.indexOf(jk); if(jx>=0) join.coaches.splice(jx,1); else join.coaches.push(jk); $("jErr").textContent=""; drawJoin(); return;
+    case "jclass": var jck=t.dataset.k, jc=t.dataset.v, ja=join.cmap[jck]=join.cmap[jck]||[], ji=ja.indexOf(jc); if(ji>=0) ja.splice(ji,1); else ja.push(jc);
+      ja.sort(function(a,b){return S.coaches[jck].classes.indexOf(a)-S.coaches[jck].classes.indexOf(b);}); $("jErr").textContent=""; drawJoin(); return;
+    case "jstart": join.start=t.dataset.v; drawJoin(); return;
+    case "dojoin":
+      if(!join.coaches.length){$("jErr").textContent="Pick at least one trainer."; return;}
+      for(var jq=0;jq<join.coaches.length;jq++){if(!(join.cmap[join.coaches[jq]]||[]).length){$("jErr").textContent="Pick her class with "+trainerName(join.coaches[jq])+"."; return;}}
+      var jm=byId(join.id); jm.type="Monthly";
+      Object.keys(S.coaches).forEach(function(k){var arr=S.coaches[k].members, ix=arr.indexOf(jm);
+        if(join.coaches.indexOf(k)>=0){ if(ix<0) arr.push(jm); jm.cmap[k]=join.cmap[k].slice(); } else if(ix>=0){ arr.splice(ix,1); delete jm.cmap[k]; }});
+      if(S.coach==="all") S.members=allMembers();
+      var jbm=billingMonth(S.today), jb=jbm.split("-").map(Number);
+      jm.paid = join.start==="next" ? jbm : ""; jm.how="";
+      jm.starts = join.start==="next" ? mkey(new Date(jb[0],jb[1],15,12)) : jbm;
+      closeModal(); S.tab="members"; S.filter="All";
+      toast(jm.name+" is now a member: "+jm.classes.join(", ")); render(); window.scrollTo(0,0); return;
+    case "edit": openForm(id); return;
+    case "fcoach": var fk=t.dataset.v, fi=form.coaches.indexOf(fk); if(fi>=0) form.coaches.splice(fi,1); else form.coaches.push(fk);
+      form.coaches.sort(function(a,b){var ks=Object.keys(S.coaches); return ks.indexOf(a)-ks.indexOf(b);}); $("fErr").textContent=""; drawFormPicks(); return;
+    case "ftype": form.type=t.dataset.v; drawFormPicks(); return;
+    case "fclass": var ck=t.dataset.k, c=t.dataset.v, arr=form.cmap[ck]=form.cmap[ck]||[], i=arr.indexOf(c); if(i>=0) arr.splice(i,1); else arr.push(c);
+      arr.sort(function(a,b){return S.coaches[ck].classes.indexOf(a)-S.coaches[ck].classes.indexOf(b);}); $("fErr").textContent=""; drawFormPicks(); return;
+    case "save":
+      var name=$("fName").value.trim(), phone=$("fPhone").value.trim(), email=$("fEmail").value.trim();
+      if(!name){$("fErr").textContent="Put in her name."; return;}
+      if(!phone&&!email){$("fErr").textContent="Put in a cell phone or an email so she can get reminders."; return;}
+      if(!form.coaches.length){$("fErr").textContent="Pick at least one trainer."; return;}
+      var newmap={};
+      for(var fq=0;fq<form.coaches.length;fq++){var kk=form.coaches[fq], cc=form.type==="Floater"?[]:(form.cmap[kk]||[]).slice();
+        if(form.type==="Monthly"&&!cc.length){$("fErr").textContent="Pick her class with "+trainerName(kk)+"."; return;} newmap[kk]=cc;}
+      function placeIn(mem){Object.keys(S.coaches).forEach(function(k){var arr2=S.coaches[k].members, ix=arr2.indexOf(mem);
+        if(newmap[k]&&ix<0) arr2.push(mem); if(!newmap[k]&&ix>=0) arr2.splice(ix,1);});}
+      if(form.id){var em=byId(form.id); em.name=name; em.phone=phone; em.email=email; em.type=form.type; Object.keys(newmap).forEach(function(k){em.cmap[k]=newmap[k];}); placeIn(em); toast(name+" updated");}
+      else{var nm2=uid("m"), nmem={id:nm2, name:name, phone:phone, email:email, classes:[], type:form.type, paid:"", how:"", active:true, last:null};
+        wireClasses(nmem,form.coaches[0]); nmem.cmap=newmap; placeIn(nmem);
+        if(S.addVisitAfterSave&&form.type==="Floater"&&S.tab==="classes"){S.visits.push({mid:nm2, cls:S.cls, wk:S.week, month:mkey(S.today)}); toast(name+" added to "+S.cls+" · $"+S.floaterRate);} else toast(name+" added");}
+      S.addVisitAfterSave=false; if(S.coach==="all") S.members=allMembers();
+      closeModal(); render(); return;
+    case "paid": modal('<h2>How did '+esc(first(m))+' pay?</h2><p class="muted">For '+mlabel(billingMonth(S.today))+'.</p><div class="pick">'+["Cash","Check","Venmo"].map(function(h){return '<button data-act="paidhow" data-id="'+id+'" data-v="'+h+'">'+h+'</button>';}).join("")+'</div><div class="row" style="margin-top:14px"><button class="btn-ghost grow" data-act="close-modal">Cancel</button></div>'); return;
+    case "paidhow": m.paid=billingMonth(S.today); m.how=t.dataset.v; closeModal(); toast(m.name+" marked paid for "+mlabel(m.paid)+" ("+m.how.toLowerCase()+")"); render(); return;
+    case "test": var how=sendTo(m,"upcoming",billingMonth(S.today),true); toast(how.length?"Test "+how.join(" + ")+" sent to "+m.name+". See Messages.":"No phone or email for "+m.name); return;
+    case "logpr": S.prWho=id; S.tab="prs"; render(); window.scrollTo(0,0); setTimeout(function(){var w=$("prLb"); if(w) w.focus();},30); return;
+    case "delete":
+      if(S.coach!=="all"&&S.coaches[S.coach]&&coachesOf(m).length>1){
+        modal('<h2>Remove '+esc(m.name)+'?</h2><p>She also trains with '+esc(coachesOf(m).filter(function(k){return k!==S.coach;}).map(trainerName).join(" & "))+'.</p>'+
+          '<div class="stack"><button class="btn-ghost" data-act="do-unlink" data-id="'+id+'">Take her off '+esc(trainerName(S.coach))+'\'s list only</button>'+
+          '<button class="btn-ghost btn-danger" data-act="do-delete" data-id="'+id+'">Delete her completely (her info and PRs too)</button>'+
+          '<button class="btn-ghost" data-act="close-modal">Cancel</button></div>'); return; }
+      confirmBox("Delete "+esc(m.name)+"? This removes her completely: her info, PRs"+(m.type==="Floater"?", floater sessions":"")+" and messages. She won't get any more texts or emails. This can't be undone.","Delete","do-delete",id); return;
+    case "do-unlink": var ua=S.coaches[S.coach].members; ua.splice(ua.indexOf(m),1); delete m.cmap[S.coach]; closeModal(); toast(m.name+" taken off "+trainerName(S.coach)+"'s list"); render(); return;
+    case "do-delete": var dnm=m.name; purgeMember(m); closeModal(); toast(dnm+" deleted"); render(); return;
+    case "viewher": S.her={id:id,month:null,screen:"page"}; S.tab="her"; render(); window.scrollTo(0,0); return;
+    case "week": S.week=Number(t.dataset.v); renderClasses(); return;
+    case "cls": S.cls=t.dataset.v; renderClasses(); return;
+    case "here": att(S.cls,id,S.week,!att(S.cls,id,S.week)); renderClasses(); return;
+    case "pick": S.pickups[id]=Math.max(0,(S.pickups[id]||0)+Number(t.dataset.v)); renderClasses(); return;
+    case "addvisit":
+      var inCls=classVisits(S.cls,S.week).map(function(v){return v.mid;});
+      var fls=S.members.filter(function(x){return x.active&&x.type==="Floater"&&inCls.indexOf(x.id)<0;}).sort(sortByName);
+      modal('<h2>Which floater came?</h2><p class="muted" style="margin:6px 0 0">'+S.cls+', week '+S.week+'. She\'ll owe $'+S.floaterRate+' for this class.</p>'+
+        '<div class="stack" style="margin-top:12px">'+(fls.length?fls.map(function(x){return '<button class="btn-ghost" style="text-align:left;font-size:16px;padding:12px" data-act="dovisit" data-id="'+x.id+'">'+esc(x.name)+'</button>';}).join(""):'<p class="muted">All your floaters are already in this class.</p>')+
+        '<button class="btn-ghost" style="text-align:left;padding:12px" data-act="newfloater">+ Someone new</button></div><div class="row" style="margin-top:14px"><button class="btn-ghost grow" data-act="close-modal">Cancel</button></div>'); return;
+    case "fsess":
+      if(Number(t.dataset.v)>0) S.visits.push({mid:id, cls:"", wk:S.week, month:mkey(S.today)});
+      else{var mk2=mkey(S.today); for(var vi=S.visits.length-1;vi>=0;vi--){if(S.visits[vi].mid===id&&S.visits[vi].month===mk2){S.visits.splice(vi,1);break;}}}
+      renderFloaters(); return;
+    case "dovisit": S.visits.push({mid:id, cls:S.cls, wk:S.week, month:mkey(S.today)}); closeModal(); toast(m.name+" added to "+S.cls+" · $"+S.floaterRate); renderClasses(); return;
+    case "unvisit": var k=mkey(S.today); S.visits=S.visits.filter(function(v){return !(v.mid===id&&v.cls===S.cls&&v.wk===S.week&&v.month===k);}); toast(m.name+" taken off this class"); renderClasses(); return;
+    case "newfloater": closeModal(); S.addVisitAfterSave=true; openForm(null,"Floater"); return;
+    case "prlift": S.prLift=t.dataset.v; renderPRs(); return;
+    case "savepr":
+      var who=$("prWho").value, lift=$("prLift").value, lb=Number($("prLb").value), reps=Math.floor(Number($("prReps").value)||0);
+      if(!(lb>0)){$("prErr").textContent="Put in the weight in pounds, like 135."; return;}
+      if(!(reps>0)){$("prErr").textContent="Put in how many reps she did, like 5."; return;}
+      var prev=best(who,lift); S.prs.push({date:new Date(S.today), mid:who, lift:lift, lb:lb, reps:reps}); S.prLift=lift; S.prWho=who;
+      toast(lb>prev?(prev?"New PR! "+first(byId(who))+" is up "+(lb-prev)+" lb on "+lift.toLowerCase():"Saved "+first(byId(who))+"'s first "+lift.toLowerCase()+" PR: "+lb+" × "+reps):"Saved "+lb+" × "+reps+". Her heaviest is still "+wr(bestE(who,lift),true));
+      renderPRs(); return;
+    case "selmsg": S.selMsg=id; renderMessages(); return;
+    case "open-her": S.her={id:id,month:t.dataset.m,screen:"page"}; S.tab="her"; render(); window.scrollTo(0,0);
+      if(t.dataset.go==="venmo") herVenmo(); else if(t.dataset.go==="stopask"){S.her.screen="stopask"; renderHer();} return;
+    case "her-venmo": herVenmo(); return;
+    case "her-stopask": S.her.screen="stopask"; renderHer(); return;
+    case "her-back": S.her.screen="page"; renderHer(); return;
+    case "her-stop": var hm=byId(S.her.id); if(hm){S.her.goneName=hm.name; alertOwner(hm.name+" removed herself","She tapped \"I stopped coming – remove me\" and was deleted, along with her PRs."); purgeMember(hm);}
+      S.her.screen="stopped"; renderHer(); toast((hm?hm.name:"She")+" was taken off the list"); return;
+    case "her-paidother": S.her.screen="paidask"; renderHer(); return;
+    case "her-paidhow": var pm=byId(S.her.id), mon=S.her.month||billingMonth(S.today), ph=t.dataset.v; if(pm&&owed(pm.paid,mon)>0){pm.paid=mon; pm.how=ph; alertOwner(pm.name+" paid by "+ph.toLowerCase()+" ($"+dueAmt(pm,mon)+")","She tapped \"I paid with "+(ph==="Cash"?"cash":"a check")+"\". She's marked paid for "+mlabel(mon)+". Make sure you got it.");}
+      S.her.screen="paidother"; renderHer(); return;
+    case "newspost": var nt2=$("newsText").value.trim(); if(!nt2){$("newsErr").textContent="Type the news first."; return;}
+      var gymWide=S.newsCls==="__gym"&&S.newsBy===OWNER, np={id:"n"+(sid++), by:gymWide?"gym":S.newsBy, cls:gymWide?"":S.newsCls, when:new Date(S.today), text:nt2}, nw=newsWho(np), nn=0;
+      allMembers().forEach(function(x){if(x.active&&newsFor(x,np)){notify(x.id,np.by==="gym"?"Gym news from "+nw.from:"From "+nw.from,nt2); nn++;}});
+      if(!nn){$("newsErr").textContent="No ladies are in "+nw.to+" yet."; return;}
+      S.news.unshift(np); renderApp(); toast("Posted to "+nw.to+". Sent to "+nn+" "+(nn===1?"lady":"ladies")+"."); return;
+    case "newsdel": S.news=S.news.filter(function(n){return n.id!==id;}); renderApp(); toast("News removed"); return;
+    case "susave":
+      var sn=$("suName").value.trim(), sph=$("suPhone").value.trim(), sem=$("suEmail").value.trim();
+      if(!sn){$("suErr").textContent="Put in your name."; return;}
+      if(!sph&&!sem){$("suErr").textContent="Put in a cell phone or an email."; return;}
+      var pp={id:"p"+(sid++), name:sn, phone:sph, email:sem, when:new Date(S.today)}; S.pending.push(pp);
+      notify("owner","New floater sign-up: "+sn,"Approve or decline her on the Ladies' app tab.");
+      S.app={id:pp.id, screen:"home", spot:null}; renderApp(); toast("Martha got a notification to approve "+first(pp)); return;
+    case "apopen": var ap=pendingById(id); S.apr={id:id, coaches:Object.keys(S.coaches)};
+      modal('<h2>Approve '+esc(ap.name)+' as a floater</h2><p class="muted" style="margin:6px 0 0">She\'ll get a notification when a spot opens up in these trainers\' classes. $'+S.floaterRate+' a class.</p>'+
+        '<label>Which trainers\' classes can she join?</label><div class="pick" id="apCoach"></div><div class="err" id="apErr"></div>'+
+        '<div class="row"><button class="btn-ghost grow" data-act="close-modal">Cancel</button><button class="btn-primary grow" data-act="apgo">Approve</button></div>'); drawApr(); return;
+    case "apcoach": var ak=t.dataset.v, ax=S.apr.coaches.indexOf(ak); if(ax>=0) S.apr.coaches.splice(ax,1); else S.apr.coaches.push(ak); $("apErr").textContent=""; drawApr(); return;
+    case "apgo":
+      if(!S.apr.coaches.length){$("apErr").textContent="Pick at least one trainer."; return;}
+      var pa=pendingById(S.apr.id); if(!pa){closeModal(); return;}
+      var nm3=uid("m"), fm3={id:nm3, name:pa.name, phone:pa.phone, email:pa.email, classes:[], type:"Floater", paid:"", how:"", active:true, last:null, approved:true, extras:[]};
+      wireClasses(fm3,S.apr.coaches[0]); fm3.cmap={}; S.apr.coaches.forEach(function(k){fm3.cmap[k]=[]; S.coaches[k].members.push(fm3);});
+      S.pending=S.pending.filter(function(p){return p!==pa;});
+      notify(nm3,"You're approved!","Welcome to "+S.gym+"! You'll get a notification when a spot opens up. $"+S.floaterRate+" a class.");
+      if(S.app.id===pa.id) S.app={id:nm3, screen:"home", spot:null};
+      if(S.coach==="all") S.members=allMembers();
+      closeModal(); render(); toast(pa.name+" approved. She's on Floaters now."); return;
+    case "apno": var pn=pendingById(id); S.pending=S.pending.filter(function(p){return p.id!==id;});
+      if(S.app.id===id) S.app={id:id, screen:"declined", spot:null}; renderApp(); toast((pn?pn.name:"She")+" declined"); return;
+    case "ap-cant": var am=byId(S.app.id); if(!am) return; var rs=releaseSpot(am,t.dataset.k,t.dataset.v,nextDate(t.dataset.v));
+      renderApp(); toast("Your spot is open. It went out to "+rs.n+" ladies."); return;
+    case "ap-undo": var us=spotById(id); if(!us||us.taken||us.usedFor) return;
+      S.spots=S.spots.filter(function(s){return s!==us;}); S.notes=S.notes.filter(function(n){return !(n.spot===us.id&&n.title.indexOf("A spot opened")===0);});
+      notify("trainer:"+us.coach, first(byId(us.by))+" can come to "+us.cls+" after all", spotWhen(us)+". The open spot was taken back.");
+      renderApp(); toast("Got it. Your spot is yours again."); return;
+    case "ap-take": var tm=byId(S.app.id); S.notes.forEach(function(n){if(n.to===S.app.id&&n.spot===id) n.read=true;}); doTake(tm,spotById(id)); return;
+    case "ap-switch": var wm=byId(S.app.id), wsp=spotById(S.app.spot); if(!wsp||wsp.taken){toast("Sorry, someone already took that spot."); S.app.screen="home"; renderApp(); return;}
+      var wl=myClasses(wm).filter(function(x){return !myRelease(wm,x.k,x.c);});
+      if(wl.length>1){S.app.screen="pickswitch"; renderApp(); return;}
+      takeSpot(wm,wsp,"switch"); if(wl.length){var wr2=releaseSpot(wm,wl[0].k,wl[0].c,wl[0].date).sp; wr2.usedFor=wsp.id;}
+      S.app.screen="taken"; renderApp(); return;
+    case "ap-switchgo": var gm=byId(S.app.id), gsp=spotById(S.app.spot); if(!gsp||gsp.taken){toast("Sorry, someone already took that spot."); S.app.screen="home"; renderApp(); return;}
+      takeSpot(gm,gsp,"switch"); var gr=releaseSpot(gm,t.dataset.k,t.dataset.v,nextDate(t.dataset.v)).sp; gr.usedFor=gsp.id;
+      S.app.screen="taken"; renderApp(); return;
+    case "ap-extra": var xm=byId(S.app.id), xsp=spotById(S.app.spot); if(!xsp||xsp.taken){toast("Sorry, someone already took that spot."); S.app.screen="home"; renderApp(); return;}
+      takeSpot(xm,xsp,"extra"); S.app.screen="taken"; renderApp(); return;
+    case "ap-home": S.app.screen="home"; renderApp(); return;
+    case "ap-clear": S.notes.forEach(function(n){if(n.to===S.app.id) n.read=true;}); renderApp(); return;
+    case "ap-alerts": var lm=byId(S.app.id); lm.spotAlerts=lm.spotAlerts===false?true:false; renderApp(); toast("Open-spot alerts "+(lm.spotAlerts?"on":"off")); return;
+    case "ap-venmo": var vm=byId(S.app.id);
+      if(vm.type==="Floater"){var va=visitsOf(vm.id).length*S.floaterRate; S.app.amt=va; S.app.month=mkey(S.today); alertOwner(vm.name+" paid with Venmo ($"+va+")","Floater classes for "+MONTHS[S.today.getMonth()]+".");}
+      else{var vb=billingMonth(S.today), vamt=dueAmt(vm,vb); S.app.amt=vamt; S.app.month=vb; if(owed(vm.paid,vb)>0){vm.paid=vb; vm.how="Venmo"; alertOwner(vm.name+" paid with Venmo ($"+vamt+")","Marked paid for "+mlabel(vb)+". No more reminders until next month.");}}
+      S.app.screen="venmo"; renderApp(); return;
+    case "goto": setDay(new Date(S.today.getFullYear(),S.today.getMonth(),Number(t.dataset.d),12)); return;
+  }
+});
+document.addEventListener("change",function(e){
+  var el=e.target; if(!el.dataset||!el.dataset.edit) return;
+  var m=byId(el.dataset.id); if(!m) return;
+  var ed=el.dataset.edit, v=el.value.trim();
+  if(ed==="name"){ if(v) m.name=v; else el.value=m.name; }
+  else if(ed==="paid"){
+    var bm=billingMonth(S.today), b=bm.split("-").map(Number);
+    if(v==="Paid"){m.paid=bm; m.how=m.how||"Marked in spreadsheet"; m.starts=null;}
+    else if(v==="Not paid"){m.paid=mkey(new Date(b[0],b[1]-2,15,12)); m.how=""; m.starts=null;}
+  }
+  else if(ed==="sess"){
+    var want=Math.max(0,Math.floor(Number(v)||0)), k=mkey(S.today);
+    var mine=S.visits.filter(function(x){return x.mid===m.id&&x.month===k;});
+    while(mine.length<want){var nv={mid:m.id,cls:"",wk:S.week,month:k}; S.visits.push(nv); mine.push(nv);}
+    if(mine.length>want){
+      var drop=mine.slice().sort(function(a,b){return (a.cls?1:0)-(b.cls?1:0);}).slice(0,mine.length-want);
+      S.visits=S.visits.filter(function(x){return drop.indexOf(x)<0;});
+    }
+  }
+  else if(ed==="pr"){
+    var lift=el.dataset.lift;
+    if(v===""){S.prs=S.prs.filter(function(p){return !(p.mid===m.id&&p.lift===lift);});}
+    else{var lb=Number(v); if(lb>0){
+      S.prs=S.prs.filter(function(p){return !(p.mid===m.id&&p.lift===lift&&p.lb>lb);});
+      var cur=bestE(m.id,lift);
+      if(!cur||cur.lb!==lb){var wrp=el.closest(".lcell,.tvwr"), rp=wrp&&wrp.querySelector(".repcell,.tvreps"); S.prs.push({date:new Date(S.today), mid:m.id, lift:lift, lb:lb, reps:Math.floor(Number(rp&&rp.value)||0)||undefined});}
+    }}
+  }
+  else if(ed==="reps"){
+    var lf=el.dataset.lift, ce=bestE(m.id,lf), r=Math.floor(Number(v)||0);
+    if(!ce){ if(v!==""){el.value=""; toast("Put in the weight first"); return;} }
+    else ce.reps=r>0?r:undefined;
+  }
+  // redraw, keeping the cursor in whatever box she moved to
+  var a=document.activeElement, key=a&&a.dataset&&a.dataset.edit?[a.dataset.edit,a.dataset.id,a.dataset.lift||""]:null;
+  if(TV.on){ renderSheet(); toast("Saved"); return; }  // TV boxes already show what was typed; don't rebuild under her fingers
+  renderSheet();
+  if(key){var q='[data-edit="'+key[0]+'"][data-id="'+key[1]+'"]'+(key[2]?'[data-lift="'+key[2]+'"]':''); var n=(TV.on?$("tvRoot"):document).querySelector(q); if(n){n.focus(); if(n.select) try{n.select();}catch(_){}}}
+  toast("Saved");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target&&e.target.classList&&e.target.classList.contains("cell")){e.target.blur(); return;}
+  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.classList&&e.target.classList.contains("crow")){e.preventDefault(); e.target.click(); return;}
+  if(TV.on){ var typing=e.target&&e.target.tagName==="INPUT"; if(typing&&e.key==="Escape"){e.target.blur(); return;} if(typing) { if(e.key==="Enter") e.target.blur(); return; }
+    if(e.key==="Escape"){TV.on=false; renderTV(); return;} if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var b=document.querySelector('[data-act="'+(e.key==="ArrowRight"?"tvnext":"tvprev")+'"]'); if(b) b.click(); return;} }
+  if(e.key==="Escape"&&$("modalRoot").innerHTML) closeModal();
+  if(e.key==="Enter"&&e.target&&e.target.id==="cRen"){var rs=document.querySelector('[data-act="crensave"]'); if(rs) rs.click(); return;}
+  if(e.key==="Enter"&&e.target&&e.target.id==="eName"){var es=document.querySelector('[data-act="esave"]'); if(es) es.click(); return;}
+  if(e.key==="Enter"&&e.target&&e.target.id==="cTime"){var cs=document.querySelector('[data-act="csave"]'); if(cs) cs.click(); return;}
+  if(e.key==="Enter"&&e.target&&e.target.id==="tClass"){e.preventDefault(); addNTClass(); return;}
+  if(e.key==="Enter"&&e.target&&e.target.id==="tName"){var ts=document.querySelector('[data-act="tsave"]'); if(ts) ts.click(); return;}
+  if(e.key==="Enter"&&e.target&&/^f(Name|Phone|Email)$/.test(e.target.id)){var b=document.querySelector('[data-act="save"]'); if(b) b.click();}
+  if(e.key==="Enter"&&e.target&&(e.target.id==="prLb"||e.target.id==="prReps")){var p=document.querySelector('[data-act="savepr"]'); if(p) p.click();}
+});
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){S.tab=t.dataset.tab==="rem"?S.remTab:t.dataset.tab; render(); window.scrollTo(0,0);});});
+$("coachSel").addEventListener("change",function(e){var v=e.target.value; if(v==="__add"){e.target.value=S.coach; openAddTrainer(); return;} setCoach(v); window.scrollTo(0,0);});
+$("prevDay").addEventListener("click",function(){setDay(addDays(S.today,-1));});
+$("nextDay").addEventListener("click",function(){setDay(addDays(S.today,1));});
+$("jumpNext").addEventListener("click",function(){var nx=nextReminder(); if(nx) setDay(nx.d);});
+
+// =================== REAL APP: talks to the gym's Google script ===================
+var API=(window.GYM_API||"").trim(), ROLE=null, PIN="", LAST=null, V=0, BUSY=false, AGAIN=false, LATEST=null, OWNER="martha";
+var BASE=location.href.split(/[?#]/)[0];
+S.pins=null; S.today=sod(new Date()); S.coach="all";
+function uid(p){return (p||"")+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function iso(d){return d?new Date(d).toISOString():null;}
+function vals(o){return Object.keys(o||{}).map(function(k){return o[k];});}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function rpc(body){
+  if(!API) return Promise.reject(new Error("noapi"));
+  return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"}).then(function(r){return r.json();});
+}
+function lsGet(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
+function lsSet(k,v){try{if(v)localStorage.setItem(k,v); else localStorage.removeItem(k);}catch(e){}}
+function setTag(t){var w=$("whoTag"); if(w) w.innerHTML=t;}
+function saving(x){var el=$("saveTag"); if(el) el.textContent=x==="busy"?"Saving…":x==="off"?"Offline – will retry":"Saved ✓"; if(el) el.className="savetag"+(x==="off"?" off":"");}
+
+// ---------- seed: the starting data that was in the preview ----------
+var SEED=(function(){
+  var o={trainers:{}, order:Object.keys(S.coaches), members:{}, prs:{}, news:{}};
+  Object.keys(S.coaches).forEach(function(k){o.trainers[k]={label:S.coaches[k].label, classes:S.coaches[k].classes.slice()};});
+  allMembers().forEach(function(m){var ks=coachesOf(m), cm={}; ks.forEach(function(k){cm[k]=(m.cmap[k]||[]).slice();});
+    o.members[m.id]={id:m.id, name:m.name, phone:"", email:"", type:m.type, paid:m.type==="Monthly"?"2026-12":"", how:"", starts:null, extras:[], approved:true, coaches:ks, cmap:cm};});
+  S.prs.forEach(function(p,i){var id="r"+i; o.prs[id]={id:id, mid:p.mid, lift:p.lift, lb:p.lb, reps:p.reps||null, date:iso(p.date)};});
+  o.news.n0={id:"n0", by:"gym", cls:"", when:new Date().toISOString(), text:"Welcome to the new Empowered Fitness app! Tap \"I can't make it\" if you'll miss class, so someone else can take your spot."};
+  return o;
+})();
+
+// ---------- turning the saved data into the screens, and back ----------
+function hydrate(st){
+  V=st.v; var s=st.settings||{};
+  S.gym=s.gym||S.gym; S.venmo=s.venmo||S.venmo; S.amount=s.amount||60; S.floaterRate=s.floaterRate||17; S.pickupRate=s.extraRate||15;
+  S.pins=st.pins?clone(st.pins):null; S.myPin=st.myPin||""; S.today=sod(new Date());
+  S.coaches={};
+  (st.order||Object.keys(st.trainers||{})).forEach(function(k){var t=st.trainers[k]; if(t&&!S.coaches[k]) S.coaches[k]={label:t.label, classes:(t.classes||[]).slice(), members:[], pin:t.pin||""};});
+  Object.keys(st.trainers||{}).forEach(function(k){if(!S.coaches[k]){var t=st.trainers[k]; S.coaches[k]={label:t.label, classes:(t.classes||[]).slice(), members:[], pin:t.pin||""};}});
+  Object.keys(st.members||{}).forEach(function(id){var r=st.members[id];
+    var m={id:id, name:r.name, phone:r.phone||"", email:r.email||"", classes:[], type:r.type||"Monthly", paid:r.paid||"", how:r.how||"", starts:r.starts||null,
+      last:r.last?new Date(r.last):null, extras:r.extras||[], approved:r.approved, spotAlerts:r.spotAlerts, token:r.token||"", active:true};
+    var ks=(r.coaches||Object.keys(r.cmap||{})).filter(function(k){return S.coaches[k];});
+    wireClasses(m, ks[0]||"none"); m.cmap={};
+    ks.forEach(function(k){m.cmap[k]=((r.cmap||{})[k]||[]).slice(); S.coaches[k].members.push(m);});
+  });
+  S.prs=vals(st.prs).map(function(p){return {id:p.id, mid:p.mid, lift:p.lift, lb:p.lb, reps:p.reps||undefined, date:p.date?new Date(p.date):new Date()};});
+  S.visits=vals(st.visits).map(function(v){return {id:v.id, mid:v.mid, cls:v.cls||"", wk:v.wk||1, month:v.month};});
+  S.spots=vals(st.spots).map(function(sp){return {id:sp.id, coach:sp.coach, cls:sp.cls, date:sp.date?sod(new Date(sp.date)):null, wk:sod(new Date(sp.wk)), by:sp.by, taken:sp.taken||null, kind:sp.kind||null, usedFor:sp.usedFor||null};});
+  S.news=vals(st.news).map(function(n){return {id:n.id, by:n.by||"gym", cls:n.cls||"", text:n.text, when:new Date(n.when)};}).sort(function(a,b){return b.when-a.when;});
+  S.notes=vals(st.notes).map(function(n){return {id:n.id, to:n.to, title:n.title, body:n.body, spot:n.spot, read:n.read, when:new Date(n.when)};}).sort(function(a,b){return b.when-a.when;});
+  S.pending=vals(st.pending).map(function(p){return {id:p.id, name:p.name, phone:p.phone, email:p.email, token:p.token, when:new Date(p.when)};});
+  S.alerts=(st.alerts||[]).map(function(a){return {subject:a.subject, body:a.body, when:new Date(a.when)};});
+  S.outbox=(st.outbox||[]).map(function(o){var c=clone(o); c.when=new Date(o.when); return c;});
+  var c=S.coach; if(ROLE&&ROLE.role==="trainer") c=ROLE.k; if(c!=="all"&&!S.coaches[c]) c="all";
+  applyCoach(c);
+  LAST=clone(snap());
+}
+function applyCoach(c){
+  S.coach=c;
+  if(c==="all"){S.members=allMembers(); CLASSES=allClasses();} else {S.members=S.coaches[c].members; CLASSES=S.coaches[c].classes;}
+  if(CLASSES.indexOf(S.cls)<0) S.cls=CLASSES[0];
+  if(SHEETCLS!=="Floaters"&&SHEETCLS!=="All"&&CLASSES.indexOf(SHEETCLS)<0) SHEETCLS=CLASSES[0]||"All";
+  if(TV.on&&CLASSES.indexOf(TV.cls)<0) TV.cls=CLASSES[0];
+}
+function snap(){
+  var o={settings:{gym:S.gym, venmo:S.venmo, amount:S.amount, floaterRate:S.floaterRate, extraRate:S.pickupRate}, trainers:{}, order:Object.keys(S.coaches),
+    members:{}, prs:{}, visits:{}, spots:{}, news:{}, pending:{}};
+  var own=ROLE&&ROLE.role==="owner";
+  Object.keys(S.coaches).forEach(function(k){var c=S.coaches[k]; o.trainers[k]={label:c.label, classes:c.classes.slice()}; if(own) o.trainers[k].pin=c.pin||"";});
+  allMembers().forEach(function(m){if(!m.active) return; var ks=coachesOf(m), cm={}; ks.forEach(function(k){cm[k]=(m.cmap[k]||[]).slice();});
+    var r={name:m.name, type:m.type, paid:m.paid||"", how:m.how||"", starts:m.starts||null, last:iso(m.last), extras:m.extras||[], approved:m.approved!==false, spotAlerts:m.spotAlerts!==false, coaches:ks, cmap:cm};
+    if(!ROLE||ROLE.role!=="tv"){r.phone=m.phone||""; r.email=m.email||"";}
+    o.members[m.id]=r;});
+  S.prs.forEach(function(p){p.id=p.id||uid("r"); o.prs[p.id]={mid:p.mid, lift:p.lift, lb:p.lb, reps:p.reps||null, date:iso(p.date)};});
+  S.visits.forEach(function(v){v.id=v.id||uid("v"); o.visits[v.id]={mid:v.mid, cls:v.cls||"", wk:v.wk||1, month:v.month};});
+  (S.spots||[]).forEach(function(sp){o.spots[sp.id]={coach:sp.coach, cls:sp.cls, date:iso(sp.date), wk:iso(sp.wk), by:sp.by, taken:sp.taken||null, kind:sp.kind||null, usedFor:sp.usedFor||null};});
+  (S.news||[]).forEach(function(n){o.news[n.id]={by:n.by, cls:n.cls||"", text:n.text, when:iso(n.when)};});
+  (S.pending||[]).forEach(function(p){o.pending[p.id]={name:p.name, phone:p.phone, email:p.email, token:p.token, when:iso(p.when)};});
+  if(own&&S.pins) o.pins={owner:S.pins.owner||"", tv:S.pins.tv||""};
+  return o;
+}
+function diff(a,b){
+  if(!a) return null;
+  var p={upserts:{}, deletes:{}}, any=false;
+  ["members","prs","visits","spots","news","pending"].forEach(function(c){
+    var A=a[c]||{}, B=b[c]||{};
+    Object.keys(B).forEach(function(id){
+      if(!(id in A)){(p.upserts[c]=p.upserts[c]||{})[id]=B[id]; any=true; return;}
+      var ch={}, n=0; Object.keys(B[id]).forEach(function(f){if(JSON.stringify(A[id][f])!==JSON.stringify(B[id][f])){ch[f]=B[id][f]; n++;}});
+      if(n){(p.upserts[c]=p.upserts[c]||{})[id]=ch; any=true;}
+    });
+    Object.keys(A).forEach(function(id){if(!(id in B)){(p.deletes[c]=p.deletes[c]||[]).push(id); any=true;}});
+  });
+  if(JSON.stringify(a.settings)!==JSON.stringify(b.settings)){p.settings=b.settings; any=true;}
+  if(JSON.stringify(a.trainers)!==JSON.stringify(b.trainers)||JSON.stringify(a.order)!==JSON.stringify(b.order)){
+    p.trainers={}; Object.keys(b.trainers).forEach(function(k){if(JSON.stringify(a.trainers[k])!==JSON.stringify(b.trainers[k])) p.trainers[k]=b.trainers[k];});
+    Object.keys(a.trainers).forEach(function(k){if(!b.trainers[k]) p.trainers[k]=null;}); p.order=b.order; any=true;}
+  if(b.pins&&JSON.stringify(a.pins)!==JSON.stringify(b.pins)){p.pins=b.pins; any=true;}
+  return any?p:null;
+}
+function idle(){var a=document.activeElement; return !$("modalRoot").innerHTML&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}
+function takeServer(st){
+  LATEST=st;
+  if(diff(LAST,clone(snap()))){sync(); return;}   // our own changes go up first
+  if(!idle()) return;                              // don't redraw under her fingers; try again soon
+  LATEST=null; hydrate(st); render(); if(TV.on) renderTV();
+}
+function sync(){
+  if(!ROLE) return;
+  if(BUSY){AGAIN=true; return;}
+  var cur=clone(snap()), p=diff(LAST,cur);
+  if(!p){ if(LATEST&&idle()) takeServer(LATEST); return; }
+  BUSY=true; saving("busy");
+  rpc({action:"patch", pin:PIN, patch:p}).then(function(r){
+    BUSY=false;
+    if(!r.ok){ if(r.err==="pin"){signOut(); return;} saving(); toast("Couldn't save: "+r.err); return; }
+    LAST=cur; saving();
+    if(AGAIN){AGAIN=false; sync(); return;}
+    takeServer(r.state);
+  }).catch(function(){BUSY=false; saving("off"); setTimeout(sync,10000);});
+}
+var syncT; function soon(){clearTimeout(syncT); syncT=setTimeout(sync,700);}
+document.addEventListener("click",function(){if(ROLE) soon();});
+document.addEventListener("change",function(){if(ROLE) soon();});
+document.addEventListener("focusout",function(){if(ROLE) soon();});
+setInterval(function(){
+  if(!ROLE||BUSY||document.hidden) return;
+  if(LATEST&&idle()){takeServer(LATEST); return;}
+  rpc({action:"load", pin:PIN}).then(function(r){if(r.ok&&r.v!==V) takeServer(r.state);}).catch(function(){});
+},30000);
+setInterval(function(){var t=sod(new Date()); if(ROLE&&dkey(t)!==dkey(S.today)){S.today=t; if(idle()){render(); if(TV.on) renderTV();}}},600000);
+
+// ---------- things that the Google script does (not the screen) ----------
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]"); if(!t||!ROLE) return;
+  var a=t.dataset.act, id=t.dataset.id, m=id?byId(id):null, stop=function(){e.stopImmediatePropagation(); e.preventDefault();};
+  if(a==="newspost"){ stop();
+    var txt=$("newsText").value.trim(); if(!txt){$("newsErr").textContent="Type the news first."; return;}
+    var gym=S.newsCls==="__gym"&&S.newsBy===OWNER;
+    t.disabled=true; rpc({action:"news", pin:PIN, by:gym?"gym":S.newsBy, cls:gym?"":S.newsCls, text:txt}).then(function(r){t.disabled=false;
+      if(!r.ok){$("newsErr").textContent=r.err; return;} $("newsText").value=""; takeServer(r.state); toast("Posted. The ladies will see it in the app.");}).catch(function(){t.disabled=false; toast("No connection. Try again.");});
+    return; }
+  if(a==="apgo"){ stop();
+    if(!S.apr.coaches.length){$("apErr").textContent="Pick at least one trainer."; return;}
+    rpc({action:"approve", pin:PIN, pid:S.apr.id, coaches:S.apr.coaches}).then(function(r){
+      if(!r.ok){$("apErr").textContent=r.err; return;} closeModal(); takeServer(r.state); toast("Approved. She's on Floaters now.");}).catch(function(){toast("No connection. Try again.");});
+    return; }
+  if(a==="test"){ stop();
+    if(!m.email){toast("Put in "+first(m)+"'s email first (Edit)."); return;}
+    sync(); rpc({action:"testEmail", pin:PIN, mid:id}).then(function(r){toast(r.ok?"Test email sent to "+m.email:"Couldn't send: "+r.err); if(r.ok) takeServer(r.state);}); return; }
+  if(a==="viewher"){ stop(); showLink(m); return; }
+  if(a==="open-her"||a==="goto"){ stop(); return; }
+  if(a==="tvoff"&&ROLE.role==="tv"){ stop(); return; }
+  if(a==="signout"){ stop(); signOut(); return; }
+  if(a==="copy"){ stop(); var v=t.dataset.v; (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Copied");},function(){prompt("Copy this link:",v);}); return; }
+},true);
+function myLink(m){return m&&m.token?BASE+"?me="+m.token:"";}
+function showLink(m){
+  if(!m.token){toast("Her link is being made. Try again in a few seconds."); sync(); return;}
+  var L=myLink(m), msg="Hi "+first(m)+"! Here's your "+S.gym+" app: "+L+"  Open it and tap Share → Add to Home Screen.";
+  modal('<h2>'+esc(m.name)+'\'s app link</h2><p class="muted" style="margin:6px 0 0">Only she should get this link. It opens her own page: her classes, open spots, news, dues and PRs.</p>'+
+    '<div class="aitem" style="margin-top:12px;word-break:break-all"><span class="grow small">'+esc(L)+'</span></div>'+
+    '<div class="stack" style="margin-top:12px"><button class="btn-primary" data-act="copy" data-v="'+esc(L)+'">Copy link</button>'+
+    (m.phone?'<a class="btn-ghost lbtn" href="sms:'+esc(m.phone.replace(/[^\d+]/g,""))+'?&body='+encodeURIComponent(msg)+'">Text it to her</a>':'')+
+    (m.email?'<a class="btn-ghost lbtn" href="mailto:'+esc(m.email)+'?subject='+encodeURIComponent(S.gym+" app")+'&body='+encodeURIComponent(msg)+'">Email it to her</a>':'')+
+    '<button class="btn-ghost" data-act="close-modal">Done</button></div>');
+}
+function linksPanel(){
+  var L=allMembers().filter(function(m){return m.active;}).sort(sortByName), join=BASE+"?join=1";
+  return '<div class="stack"><div class="panel"><h2>Sign-up link for new ladies</h2><p class="small muted" style="margin:4px 0 0">Share it on Facebook or text it. New ladies sign up and wait for Martha\'s OK.</p>'+
+    '<div class="aitem" style="margin-top:10px;word-break:break-all"><span class="grow small">'+esc(join)+'</span><button class="btn-ghost" data-act="copy" data-v="'+esc(join)+'">Copy</button></div></div>'+
+    '<div class="panel"><h2>Send a lady her app link</h2><p class="small muted" style="margin:4px 0 0">Each lady has her own link. She opens it once and adds it to her home screen.</p>'+
+    '<label for="linkPick">Lady</label><select id="linkPick"><option value="">Pick a lady…</option>'+L.map(function(m){return '<option value="'+m.id+'">'+esc(whoLabel(m))+'</option>';}).join("")+'</select>'+
+    '<p class="small muted" style="margin:10px 0 0">The real app is on her phone, not here. What you see on the left is what Martha and the trainers manage.</p></div></div></div>';
+}
+function wireLinks(){var lp=$("linkPick"); if(lp) lp.addEventListener("change",function(e){var m=byId(e.target.value); e.target.value=""; if(m) showLink(m);});}
+
+// ---------- settings: PINs ----------
+var origSchedule=renderSchedule;
+renderSchedule=function(){
+  origSchedule();
+  var own=ROLE&&ROLE.role==="owner", h;
+  if(!own){ var pn=$("tab-schedule").querySelector(".panel"); if(pn) pn.outerHTML='<div class="panel" style="max-width:480px"><h2>Your sign-in</h2><p>You\'re signed in as <b>'+esc(ROLE?ROLE.name:"")+'</b>.'+(S.myPin?' Your PIN is <b>'+esc(S.myPin)+'</b>.':'')+' Only Martha can change prices and PINs.</p></div>'; return; }
+  h='<div class="panel" style="max-width:480px"><h2>Sign-in PINs</h2><p class="small muted" style="margin:4px 0 0">4 to 8 numbers each. Martha\'s PIN sees everything. Each trainer\'s PIN only sees her own classes. The TV PIN only opens the TV screen.</p>'+
+    '<label for="pinOwner">Martha (owner)</label><input id="pinOwner" inputmode="numeric" value="'+esc(S.pins?S.pins.owner:"")+'">'+
+    '<label for="pinTv">Gym TV</label><input id="pinTv" inputmode="numeric" value="'+esc(S.pins?S.pins.tv:"")+'">'+
+    Object.keys(S.coaches).filter(function(k){return k!==OWNER;}).map(function(k){return '<label for="pin_'+k+'">'+esc(trainerName(k))+'</label><input id="pin_'+k+'" data-pink="'+k+'" inputmode="numeric" placeholder="No PIN yet" value="'+esc(S.coaches[k].pin||"")+'">';}).join("")+
+    '<div class="err" id="pinErr"></div></div>';
+  $("tab-schedule").querySelector(".stack").insertAdjacentHTML("beforeend",h);
+  function ok(v){return /^\d{4,8}$/.test(v);}
+  function check(el,set,allowEmpty){el.addEventListener("change",function(){var v=el.value.trim();
+    if(!(ok(v)||(allowEmpty&&v===""))){$("pinErr").textContent="PINs are 4 to 8 numbers."; el.focus(); return;}
+    var used=[S.pins.owner,S.pins.tv].concat(Object.keys(S.coaches).map(function(k){return S.coaches[k].pin;}));
+    if(v&&used.filter(function(x){return x===v;}).length>(set("get")===v?1:0)){$("pinErr").textContent="That PIN is already used by someone else."; el.value=set("get"); return;}
+    $("pinErr").textContent=""; set(v); toast("PIN saved");});}
+  check($("pinOwner"),function(v){if(v==="get") return S.pins.owner; S.pins.owner=v;},false);
+  check($("pinTv"),function(v){if(v==="get") return S.pins.tv; S.pins.tv=v;},false);
+  document.querySelectorAll("[data-pink]").forEach(function(el){var k=el.dataset.pink; check(el,function(v){if(v==="get") return S.coaches[k].pin||""; S.coaches[k].pin=v;},true);});
+};
+
+// ---------- what each sign-in can do ----------
+var origRender=render;
+render=function(){
+  origRender();
+  if(!ROLE) return;
+  if(ROLE.role==="trainer"){
+    var sel=$("coachSel"); sel.innerHTML='<option value="'+ROLE.k+'">'+esc(trainerName(ROLE.k))+'</option>'; sel.disabled=true;
+  }
+  if(ROLE.role!=="owner"){ var ed=document.querySelector('[data-act="edittrainer"]'); if(ed&&ROLE.role!=="trainer") ed.remove(); }
+};
+var origEditTrainer=drawET;
+drawET=function(){origEditTrainer(); if(ROLE&&ROLE.role!=="owner"){var d=$("eDel"); if(d) d.innerHTML="";}};
+var origAddClass=drawNC;
+drawNC=function(){ if(ROLE&&ROLE.role==="trainer") nc.k=ROLE.k; origAddClass(); if(ROLE&&ROLE.role==="trainer"){var cc=$("cCoach"); if(cc) cc.innerHTML='<button aria-pressed="true">'+esc(trainerName(ROLE.k))+'</button>';}};
+
+// ---------- sign in ----------
+function gate(msg){
+  document.body.classList.add("gated");
+  $("gateRoot").innerHTML='<div class="gate"><div class="gatebox"><h1>'+esc(S.gym)+'</h1><p class="muted">Staff sign-in</p>'+
+    '<label for="pinIn">PIN</label><input id="pinIn" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Your PIN">'+
+    '<div class="err" id="gateErr">'+(msg||"")+'</div><button class="btn-primary" id="pinGo" style="width:100%;margin-top:10px">Sign in</button>'+
+    '<p class="small muted" style="margin-top:18px">Are you a member? Open the link the gym sent you. New here? <a href="'+BASE+'?join=1">Sign up as a floater</a>.</p></div></div>';
+  var go=function(){var v=$("pinIn").value.trim(); if(!v) return; $("pinGo").disabled=true; $("gateErr").textContent=""; login(v);};
+  $("pinGo").addEventListener("click",go); $("pinIn").addEventListener("keydown",function(e){if(e.key==="Enter") go();});
+  setTimeout(function(){var p=$("pinIn"); if(p) p.focus();},50);
+}
+function login(pin){
+  rpc({action:"login", pin:pin}).then(function(r){
+    if(!r.ok){ lsSet("gym_pin",""); gate(r.err==="pin"?"That PIN didn't work.":r.err); return; }
+    PIN=pin; lsSet("gym_pin",pin); ROLE=r.who; $("gateRoot").innerHTML=""; document.body.classList.remove("gated");
+    if(!r.state.seeded&&!Object.keys(r.state.trainers||{}).length){
+      if(ROLE.role!=="owner"){gate("The app isn't set up yet. Martha signs in first."); return;}
+      $("gateRoot").innerHTML='<div class="gate"><div class="gatebox"><h1>Welcome, Martha!</h1><p>The app is empty. Load your trainers, classes, ladies and PRs from the preview to start?</p><p class="small muted">Everyone starts as paid through December, so the first reminders are for January. Cell phones and emails start blank. Add them with Edit, or send ladies their link.</p><button class="btn-primary" id="seedGo" style="width:100%">Load my gym</button></div></div>';
+      $("seedGo").addEventListener("click",function(){ $("seedGo").disabled=true; $("seedGo").textContent="Loading…";
+        rpc({action:"seed", pin:PIN, data:SEED}).then(function(r2){ if(!r2.ok){toast(r2.err); return;} $("gateRoot").innerHTML=""; start(r2.state);});});
+      return;
+    }
+    start(r.state);
+  }).catch(function(){ gate(API?"Can't reach the gym's Google script. Check the internet and try again.":"This app isn't connected yet: config.js needs the Google script link."); });
+}
+function start(st){
+  hydrate(st);
+  setTag(esc(ROLE.name)+' · <span id="saveTag" class="savetag">Saved ✓</span> · <button class="linkbtn" data-act="signout">Sign out</button>');
+  document.body.classList.toggle("role-tv",ROLE.role==="tv");
+  render();
+  if(ROLE.role==="tv"){ TV.on=true; TV.cls=tvClasses()[0]||CLASSES[0]; renderTV(); }
+}
+function signOut(){ lsSet("gym_pin",""); location.href=BASE; }
+
+// =================== A LADY'S OWN APP (personal link) ===================
+var ME={tok:"", view:null, screen:"home", spot:null, pick:null, kind:null, busy:false};
+function ladyCall(action,extra){
+  if(ME.busy) return Promise.resolve(); ME.busy=true;
+  var b={action:action, token:ME.tok}; Object.keys(extra||{}).forEach(function(k){b[k]=extra[k];});
+  return rpc(b).then(function(r){ME.busy=false; if(!r.ok){toast(r.err||"Something went wrong"); return r;} if(r.view) ME.view=r.view; return r;})
+    .catch(function(){ME.busy=false; toast("No connection. Try again."); return {ok:false};});
+}
+function ladyRender(){
+  var v=ME.view, h='';
+  if(!v){ $("ladyRoot").innerHTML='<div class="lady"><div class="ppage"><p class="muted">Loading…</p></div></div>'; return; }
+  if(v.gone) h=v.stopped?'<h3>All set</h3><p>Got it, '+esc(String(v.name||"").split(" ")[0])+'. You\'ve been removed and won\'t get any more emails from us. We\'ll miss you!</p>'
+    :'<h3>'+esc(v.gym)+'</h3><p>This link isn\'t active anymore. If you think that\'s a mistake, please ask Martha for a new link.</p>';
+  else if(v.pending) h='<h3>Thanks, '+esc(String(v.name).split(" ")[0])+'!</h3><p>Martha will look at your sign-up soon. Once you\'re approved, this page shows open spots you can grab.</p><div class="note">Waiting for approval</div><p class="small muted">Tip: add this page to your home screen (Share → Add to Home Screen) so it\'s easy to find.</p>';
+  else h=ladyScreen(v);
+  $("ladyRoot").innerHTML='<div class="lady"><div class="lbar">'+esc(v.gym||S.gym)+(v.today?' · '+esc(v.today):'')+'</div><div class="ppage">'+h+'</div></div>';
+}
+function ladyScreen(v){
+  var me=v.me, sc=ME.screen, h='';
+  if(sc==="ask"){var sp=v.open.filter(function(o){return o.id===ME.spot;})[0]; if(!sp){ME.screen="home"; return ladyScreen(v);}
+    return '<h3>'+esc(sp.cls)+' with '+esc(sp.trainer)+'</h3><p style="margin:0">'+esc(sp.when)+'</p><p style="margin:0"><b>Is this instead of your regular class this week?</b></p>'+
+      '<button class="pbtn" style="background:var(--paid)" data-lact="switch">Yes, I\'m switching (free)</button><button class="pbtn gray" data-lact="extra">No, it\'s an extra class ($'+v.extraRate+')</button>'+
+      '<p class="small muted" style="margin:0">If you switch, your regular spot opens up for someone else.</p><button class="plink" data-lact="home">Cancel</button>';}
+  if(sc==="pick") return '<h3>Which class are you giving up?</h3><p style="margin:0">Your spot opens up for someone else.</p>'+
+      (ME.pick||[]).map(function(x){return '<button class="pbtn gray" data-lact="switchgo" data-k="'+x.k+'" data-v="'+esc(x.c)+'">'+esc(x.c)+'</button>';}).join("")+'<button class="plink" data-lact="home">Cancel</button>';
+  if(sc==="taken"){var k=ME.kind, msg=k==="floater"?'It\'s $'+v.floaterRate+', added to what you owe for the month.':k==="extra"?'$'+v.extraRate+' is added to your next bill.':k==="makeup"?'It\'s free. It counts as your make-up for the class you missed.':'It\'s free, and your regular spot went out to everyone else.';
+    return '<h3>You\'re in! 🎉</h3><p style="margin:0">'+msg+'</p><button class="pbtn gray" data-lact="home">Back</button>';}
+  if(sc==="paidask") return '<h3>How did you pay?</h3><p style="margin:0">'+esc(me.first)+', tap how you paid'+(v.dues.owe?' your $'+v.dues.amount+' for '+esc(v.dues.month):'')+'.</p>'+
+      '<button class="pbtn gray" data-lact="paidhow" data-v="Cash">I paid with cash</button><button class="pbtn gray" data-lact="paidhow" data-v="Check">I paid with a check</button><button class="plink" data-lact="home">Go back</button>';
+  if(sc==="paidthanks") return '<h3>Thank you!</h3><p style="margin:0">Thanks, '+esc(me.first)+'! You\'re marked as paid. No more reminders this month.</p><button class="pbtn gray" data-lact="home">Back</button>';
+  if(sc==="stopask") return '<h3>Stop messages?</h3><p style="margin:0">'+esc(me.first)+', are you no longer coming to '+esc(v.gym)+'? This removes you from the list and stops all emails.</p>'+
+      '<button class="pbtn red" data-lact="stop">Yes, remove me</button><button class="pbtn gray" data-lact="home">No, go back</button>';
+  if(sc==="venmo") return '<h3>Opening Venmo…</h3><p style="margin:0">Thanks, '+esc(me.first)+'! You\'re marked as paid.</p><a class="pbtn venmo" href="'+esc(ME.venmo||"#")+'">Open Venmo</a><button class="plink" data-lact="home">Back to my page</button>';
+  // home
+  v.notes.slice(0,3).forEach(function(n){
+    h+='<div class="notif"><div class="nhead"><span>'+esc(v.gym).toUpperCase()+'</span></div><div class="nt">'+esc(n.title)+'</div><div class="nb">'+esc(n.body)+'</div>'+
+      (n.isSpot?(n.canTake?'<button class="nbtn" data-lact="take" data-id="'+n.spot+'">I\'ll take it</button>':'<div class="small muted">Spot taken</div>'):'')+'</div>';});
+  if(v.notes.length) h+='<button class="plink" data-lact="read">Clear notifications'+(v.notes.length>3?' ('+v.notes.length+')':'')+'</button>';
+  h+='<h3 style="margin-top:4px">Hi '+esc(me.first)+'!</h3>';
+  if(me.type!=="Floater"){
+    h+='<div class="hlbl">Your classes</div>';
+    v.classes.forEach(function(x){
+      h+='<div class="acls"><div class="grow"><b>'+esc(x.c)+'</b> <span class="small muted">with '+esc(x.trainer)+'</span><div class="small muted">'+esc(x.date)+(x.spot?(x.takenBy?' · '+esc(x.takenBy)+' took your spot':' · your spot is open'):'')+'</div></div>'+
+        (x.spot?(x.locked?'':'<button class="sbtn" data-lact="undo" data-id="'+x.spot+'">I can come after all</button>'):'<button class="sbtn" data-lact="cant" data-k="'+x.k+'" data-v="'+esc(x.c)+'">I can\'t make it</button>')+'</div>';});
+  }
+  if(v.took.length) h+='<div class="hlbl">You\'re coming to</div>'+v.took.map(function(sp){return '<div class="acls"><div class="grow"><b>'+esc(sp.cls)+'</b> <span class="small muted">with '+esc(sp.trainer)+'</span><div class="small muted">'+esc(sp.when)+' · '+(sp.kind==="floater"?'$'+v.floaterRate:sp.kind==="extra"?'extra class $'+v.extraRate:'free')+'</div></div></div>';}).join("");
+  h+='<div class="hlbl">Open spots</div>';
+  if(me.type==="Floater"&&!me.approved) h+='<div class="small muted">Waiting for Martha\'s OK.</div>';
+  else if(!v.open.length) h+='<div class="small muted">No open spots right now. Check back, or watch for a notification.</div>';
+  else v.open.forEach(function(sp){h+='<div class="acls"><div class="grow"><b>'+esc(sp.cls)+'</b> <span class="small muted">with '+esc(sp.trainer)+'</span><div class="small muted">'+esc(sp.when)+'</div></div><button class="sbtn go" data-lact="take" data-id="'+sp.id+'">I\'ll take it</button></div>';});
+  if(v.news.length) h+='<div class="hlbl">News</div>'+v.news.slice(0,3).map(function(n){return '<div class="newsitem">'+esc(n.text)+'<div class="small muted">'+esc(n.from)+' · '+esc(n.when)+'</div></div>';}).join("");
+  var d=v.dues; h+='<div class="hlbl">Your dues</div>';
+  if(d.floater) h+='<div>'+d.n+' class'+(d.n===1?'':'es')+' in '+esc(d.month)+' × $'+v.floaterRate+' = <b>$'+d.amount+'</b></div>'+(d.amount?'<button class="pbtn venmo" data-lact="pay">Pay $'+d.amount+' with Venmo</button>':'');
+  else if(d.isNew) h+='<div>Your first $'+v.amount+' is due for '+esc(d.month)+'.</div>';
+  else if(d.paid) h+='<div>Paid for '+esc(d.month)+'. Thank you!</div>'+(d.nextExtras?'<div class="small muted">'+d.nextExtras+' extra class'+(d.nextExtras>1?'es':'')+' ($'+d.nextExtrasAmt+') will be added to '+esc(d.nextMonth)+'.</div>':'');
+  else h+='<div>'+esc(d.month)+': <b>$'+d.amount+'</b>'+(d.parts?' <span class="small muted">('+esc(d.parts)+')</span>':'')+'</div><button class="pbtn venmo" data-lact="pay">Pay $'+d.amount+' with Venmo</button><button class="plink" data-lact="paidask">I already paid another way</button>';
+  if(v.prs.length) h+='<div class="hlbl">Your PRs</div>'+v.prs.map(function(p){return '<div class="hrow"><span>'+esc(p.lift)+'</span><b>'+p.lb+' lb'+(p.reps?' × '+p.reps:'')+'</b></div>';}).join("");
+  h+='<div class="hlbl">Settings</div><button class="sbtn" style="justify-self:start" data-lact="alerts">Open-spot alerts: <b>'+(me.spotAlerts?'On':'Off')+'</b></button>'+
+    '<div class="small muted">'+(me.spotAlerts?'Turn off if you don\'t want an alert each time a spot opens.':'You still get gym news and payment reminders.')+'</div>'+
+    '<p class="small muted" style="margin:14px 0 0">Not taking classes anymore?</p><button class="plink" style="justify-self:start" data-lact="stopask">I stopped coming – remove me</button>';
+  return h;
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-lact]"); if(!t) return;
+  var a=t.dataset.lact, after=function(){ladyRender(); window.scrollTo(0,0);};
+  if(a==="home"){ME.screen="home"; after(); return;}
+  if(a==="paidask"||a==="stopask"){ME.screen=a; after(); return;}
+  if(a==="read"){ladyCall("meRead").then(after); return;}
+  if(a==="alerts"){ladyCall("meAlerts",{on:!ME.view.me.spotAlerts}).then(after); return;}
+  if(a==="cant"){ladyCall("meCant",{k:t.dataset.k, c:t.dataset.v}).then(function(r){after(); if(r&&r.n!==undefined) toast("Your spot is open for someone else. Thanks for letting us know!");}); return;}
+  if(a==="undo"){ladyCall("meUndo",{spot:t.dataset.id}).then(function(){after(); toast("Got it. Your spot is yours again.");}); return;}
+  if(a==="take"){ME.spot=t.dataset.id; ladyCall("meTake",{spot:ME.spot}).then(function(r){if(r&&r.ok) takeResult(r); after();}); return;}
+  if(a==="switch"||a==="extra"){ladyCall("meTake",{spot:ME.spot, choice:a}).then(function(r){if(r&&r.ok) takeResult(r); after();}); return;}
+  if(a==="switchgo"){ladyCall("meTake",{spot:ME.spot, choice:"switch", k:t.dataset.k, c:t.dataset.v}).then(function(r){if(r&&r.ok) takeResult(r); after();}); return;}
+  if(a==="pay"){ladyCall("mePay",{month:ME.view.dues.monthKey}).then(function(r){if(r&&r.venmo){ME.venmo=r.venmo; ME.screen="venmo"; after(); location.href=r.venmo;}}); return;}
+  if(a==="paidhow"){ladyCall("mePaidHow",{how:t.dataset.v, month:ME.view.dues.monthKey}).then(function(r){if(r&&r.ok){ME.screen="paidthanks"; after();}}); return;}
+  if(a==="stop"){ladyCall("meStop").then(after); return;}
+});
+function takeResult(r){
+  if(r.taken){ME.screen="home"; toast("Sorry, someone already took that spot."); return;}
+  if(r.ask){ME.screen="ask"; return;}
+  if(r.pick){ME.pick=r.pick; ME.screen="pick"; return;}
+  if(r.kind){ME.kind=r.kind; ME.screen="taken";}
+}
+function startLady(tok,go){
+  document.body.classList.add("ladymode");
+  var mf=$("mfLink"); if(mf) mf.remove();      // so "Add to Home Screen" keeps her personal link
+  ME.tok=tok; lsSet("gym_me",tok);
+  if(location.search.indexOf("go=")>=0) history.replaceState(null,"",BASE+"?me="+tok);
+  ladyRender();
+  ladyCall("me").then(function(){
+    if(go==="venmo"&&ME.view&&ME.view.me){ ladyCall("mePay",{month:ME.view.dues&&ME.view.dues.monthKey}).then(function(r){ if(r&&r.venmo){ME.venmo=r.venmo; ME.screen="venmo"; ladyRender(); location.href=r.venmo;} else ladyRender(); }); return; }
+    if(go==="paid") ME.screen="paidask"; if(go==="stop") ME.screen="stopask";
+    ladyRender();
+  });
+  setInterval(function(){ if(!document.hidden&&ME.screen==="home"&&!ME.busy) ladyCall("me").then(ladyRender); },60000);
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden&&ME.screen==="home") ladyCall("me").then(ladyRender); });
+}
+function startJoin(){
+  document.body.classList.add("ladymode"); var mf=$("mfLink"); if(mf) mf.remove();
+  $("ladyRoot").innerHTML='<div class="lady"><div class="lbar">'+esc(S.gym)+'</div><div class="ppage"><h3>Join '+esc(S.gym)+'</h3><p style="margin:0">Want to hop into classes when there\'s room? Sign up, and Martha will OK you as a floater ($'+S.floaterRate+' a class).</p>'+
+    '<label for="suName">Your name</label><input id="suName" autocomplete="name" placeholder="First and last name">'+
+    '<label for="suPhone">Cell phone</label><input id="suPhone" type="tel" autocomplete="tel" placeholder="717-555-1234">'+
+    '<label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" placeholder="name@example.com">'+
+    '<div class="err" id="suErr"></div><button class="pbtn" style="background:var(--accent)" id="suGo">Sign up</button></div></div>';
+  $("suGo").addEventListener("click",function(){
+    var n=$("suName").value.trim(), ph=$("suPhone").value.trim(), em=$("suEmail").value.trim();
+    if(!n){$("suErr").textContent="Put in your name."; return;} if(!ph&&!em){$("suErr").textContent="Put in a cell phone or an email."; return;}
+    $("suGo").disabled=true;
+    rpc({action:"signup", name:n, phone:ph, email:em}).then(function(r){ if(!r.ok){$("suErr").textContent=r.err; $("suGo").disabled=false; return;}
+      history.replaceState(null,"",BASE+"?me="+r.token); startLady(r.token); }).catch(function(){$("suErr").textContent="No connection. Try again."; $("suGo").disabled=false;});
+  });
+}
+
+// ---------- start ----------
+(function boot(){
+  var q=new URLSearchParams(location.search), me=q.get("me"), go=q.get("go");
+  if(me){ startLady(me,go); return; }
+  if(q.get("join")){ startJoin(); return; }
+  if(!PIN&&lsGet("gym_me")&&!lsGet("gym_pin")){ startLady(lsGet("gym_me")); return; }
+  var p=lsGet("gym_pin"); if(p){ gate(""); $("pinIn").value=p; login(p); } else gate("");
+})();
+
+})();
+</script>
+
+</body></html>
